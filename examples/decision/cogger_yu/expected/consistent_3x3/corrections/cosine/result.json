@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "indexBase": 0,
+  "name": "consistent_3x3.csv",
+  "size": 3,
+  "inputFile": "/home/yan-kovalenko/IdeaProjects/lab_1_5/examples/decision/cogger_yu/consistent_3x3.csv",
+  "methods": [
+    "cosine"
+  ],
+  "matrix": [
+    [
+      1.0,
+      2.0,
+      4.0
+    ],
+    [
+      0.5,
+      1.0,
+      2.0
+    ],
+    [
+      0.25,
+      0.5,
+      1.0
+    ]
+  ],
+  "originalMatrixCsv": "original_matrix.csv",
+  "initialMetrics": {
+    "ci": 2.220446049250313E-16,
+    "k": 0.0
+  },
+  "results": {
+    "cosine": {
+      "algorithm": "Kurennykh et al. (2018)",
+      "status": "ALREADY_ACCEPTABLE",
+      "detail": "Initial CI is already at or below the target",
+      "initialMetrics": {
+        "ci": 2.220446049250313E-16,
+        "k": 0.0
+      },
+      "finalMetrics": {
+        "ci": 2.220446049250313E-16,
+        "k": 0.0
+      },
+      "parameters": {
+        "targetCi": 0.1,
+        "maxIterations": 100,
+        "minimumCiDecrease": 1.0E-12,
+        "minimumSupportCosine": 0.0,
+        "minimumComparison": 0.0625,
+        "maximumComparison": 16.0
+      },
+      "iterations": 0,
+      "changedComparisons": 0,
+      "elapsedMillis": 1.074953,
+      "matrix": [
+        [
+          1.0,
+          2.0,
+          4.0
+        ],
+        [
+          0.5,
+          1.0,
+          2.0
+        ],
+        [
+          0.25,
+          0.5,
+          1.0
+        ]
+      ],
+      "matrixCsv": "cosine_corrected.csv",
+      "history": []
+    }
+  }
+}

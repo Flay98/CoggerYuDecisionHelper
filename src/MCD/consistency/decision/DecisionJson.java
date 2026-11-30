@@ -27,6 +27,10 @@ public final class DecisionJson {
         root.add("directions",gson.toJsonTree(analysis.table().directions())); root.add("alternativeValues",gson.toJsonTree(analysis.table().toArray()));
         root.add("normalizedAlternatives",gson.toJsonTree(analysis.normalized())); root.add("matrix",gson.toJsonTree(analysis.input().matrix().toArray()));
         var scenarios=new JsonArray();
+        if(analysis.coggerYu()!=null) {
+            root.addProperty("procedure","COGGER_YU_AND_PERRON_WEIGHTS_WITH_COMMON_COLUMN_NORMALIZATION_WEIGHTED_SUM");
+            root.add("coggerYuOriginal",CoggerYuExport.details(analysis));scenarios.add(CoggerYuExport.scenario(analysis));
+        }
         for(var scenario:analysis.scenarios()) {
             var s=new JsonObject(); s.addProperty("id",scenario.kind().name()); s.addProperty("status",scenario.status());
             s.addProperty("changedComparisons",scenario.changedComparisons()); s.addProperty("matrixCsv",scenario.matrixCsv());
@@ -46,6 +50,11 @@ public final class DecisionJson {
                 correction.remove("history"); correction.remove("matrix"); correction.remove("matrixCsv");
                 correction.addProperty("historyFile",scenario.correctionDirectory()+"/result.json#/results/"+method+"/history");
                 s.add("correction",correction);
+            }
+            if(analysis.coggerYu()!=null) {
+                s.addProperty("expertComparisons",analysis.table().criterionCount()*(analysis.table().criterionCount()-1)/2);
+                s.addProperty("deviationD",MCD.consistency.experiments.ResearchMetrics.logDeviation(analysis.input().matrix(),scenario.matrix()));
+                s.addProperty("differenceMeaning",scenario.correction()==null?"none":"consistency corrections");
             }
             scenarios.add(s);
         }

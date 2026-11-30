@@ -19,6 +19,8 @@ public final class DecisionRunner {
         if(!args.criterionOrder().isEmpty() && !args.criterionOrder().equals(table.criteria()))
             throw new IllegalArgumentException("--criterion-order differs from alternatives header order; no automatic reordering is performed");
         var ranking=new WeightedRanking(); var normalized=ranking.normalize(table);
+        // Validate legacy representability before running any stochastic corrections.
+        var cogger=args.includeCoggerYu()?new CoggerYuAdapter().calculate(input.matrix(),table,normalized):null;
         var scenarios=new ArrayList<DecisionAnalysis.Scenario>();
         var original=evaluate(DecisionAnalysis.Kind.ORIGINAL,input.matrix(),table,normalized,null,null);
         scenarios.add(original);
@@ -33,7 +35,7 @@ public final class DecisionRunner {
             PairwiseComparisonMatrix corrected=kind==DecisionAnalysis.Kind.COSINE?correction.cosine().result().corrected():correction.genetic().result().best();
             scenarios.add(evaluate(kind,corrected,table,normalized,original,correction));
         }
-        return new DecisionAnalysis(input,alternativesFile,table,normalized,scenarios);
+        return new DecisionAnalysis(input,alternativesFile,table,normalized,scenarios,cogger);
     }
 
     private DecisionAnalysis.Scenario evaluate(DecisionAnalysis.Kind kind, PairwiseComparisonMatrix matrix, AlternativeTable table,

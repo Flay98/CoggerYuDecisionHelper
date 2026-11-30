@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "indexBase": 0,
+  "name": "multiple_conflicts_4x4.csv",
+  "size": 4,
+  "inputFile": "/home/yan-kovalenko/IdeaProjects/lab_1_5/examples/decision/cogger_yu/multiple_conflicts_4x4.csv",
+  "methods": [
+    "cosine"
+  ],
+  "matrix": [
+    [
+      1.0,
+      2.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.5,
+      1.0,
+      2.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.5,
+      1.0
+    ]
+  ],
+  "originalMatrixCsv": "original_matrix.csv",
+  "initialMetrics": {
+    "ci": 0.10337134202317493,
+    "k": 0.75
+  },
+  "results": {
+    "cosine": {
+      "algorithm": "Kurennykh et al. (2018)",
+      "status": "TARGET_REACHED",
+      "detail": "Corrected CI is at or below the target",
+      "initialMetrics": {
+        "ci": 0.10337134202317493,
+        "k": 0.75
+      },
+      "finalMetrics": {
+        "ci": 0.020215675851381103,
+        "k": 0.5
+      },
+      "parameters": {
+        "targetCi": 0.1,
+        "maxIterations": 100,
+        "minimumCiDecrease": 1.0E-12,
+        "minimumSupportCosine": 0.0,
+        "minimumComparison": 0.0625,
+        "maximumComparison": 16.0
+      },
+      "iterations": 1,
+      "changedComparisons": 1,
+      "elapsedMillis": 3.969648,
+      "matrix": [
+        [
+          1.0,
+          2.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.5,
+          1.0,
+          0.5,
+          1.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.5,
+          1.0
+        ]
+      ],
+      "matrixCsv": "cosine_corrected.csv",
+      "history": [
+        {
+          "iteration": 1,
+          "i": 1,
+          "k": 2,
+          "via": 3,
+          "oldValue": 2.0,
+          "newValue": 0.5,
+          "delta": -1.5,
+          "comparisonCosine": 0.8000000000000002,
+          "supportCosine": 0.7765802747153209,
+          "ciBefore": 0.10337134202317493,
+          "ciAfter": 0.020215675851381103,
+          "kBefore": 0.75,
+          "kAfter": 0.5
+        }
+      ]
+    }
+  }
+}

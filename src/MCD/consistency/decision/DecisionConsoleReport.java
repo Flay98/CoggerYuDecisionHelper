@@ -8,7 +8,8 @@ import java.util.stream.Collectors;
 public final class DecisionConsoleReport {
     public void print(DecisionAnalysis analysis,Path output,PrintStream out) {
         out.println("DECISION RANKING COMPARISON");
-        out.println("Procedure: right Perron weights + column normalization + weighted sum (separate from original Cogger-Yu)");
+        CoggerYuExport.print(analysis,out);
+        out.println("Procedure for the four full-PCM scenarios: right Perron weights + column normalization + weighted sum");
         out.println("Criteria (positional PCM order):");
         for(int j=0;j<analysis.table().criterionCount();j++) out.printf(Locale.ROOT,"%d. %s %s%n",j+1,analysis.table().criteria().get(j),analysis.table().directions().get(j));
         out.println("Alternatives: "+String.join(", ",analysis.table().alternatives()));

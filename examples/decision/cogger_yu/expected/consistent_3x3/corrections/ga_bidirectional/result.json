@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "indexBase": 0,
+  "name": "consistent_3x3.csv",
+  "size": 3,
+  "inputFile": "/home/yan-kovalenko/IdeaProjects/lab_1_5/examples/decision/cogger_yu/consistent_3x3.csv",
+  "methods": [
+    "genetic"
+  ],
+  "matrix": [
+    [
+      1.0,
+      2.0,
+      4.0
+    ],
+    [
+      0.5,
+      1.0,
+      2.0
+    ],
+    [
+      0.25,
+      0.5,
+      1.0
+    ]
+  ],
+  "originalMatrixCsv": "original_matrix.csv",
+  "initialMetrics": {
+    "ci": 2.220446049250313E-16,
+    "k": 0.0
+  },
+  "results": {
+    "genetic": {
+      "algorithm": "Sayadi-Janicki (2026), Algorithm 1",
+      "status": "ALREADY_ACCEPTABLE",
+      "detail": "Input K is strictly below the target",
+      "initialMetrics": {
+        "ci": 2.220446049250313E-16,
+        "k": 0.0
+      },
+      "finalMetrics": {
+        "ci": 2.220446049250313E-16,
+        "k": 0.0
+      },
+      "parameters": {
+        "populationSize": 1000,
+        "maxGenerations": 100,
+        "targetK": 0.3,
+        "minimumComparison": 0.0625,
+        "maximumComparison": 16.0,
+        "seed": 42,
+        "maxMutationAttempts": 64,
+        "mutationMode": "BIDIRECTIONAL"
+      },
+      "seed": 42,
+      "generations": 0,
+      "evaluatedIndividuals": 1,
+      "changedComparisons": 0,
+      "elapsedMillis": 0.049868,
+      "matrix": [
+        [
+          1.0,
+          2.0,
+          4.0
+        ],
+        [
+          0.5,
+          1.0,
+          2.0
+        ],
+        [
+          0.25,
+          0.5,
+          1.0
+        ]
+      ],
+      "matrixCsv": "genetic_corrected.csv",
+      "history": [
+        {
+          "generation": 0,
+          "bestK": 0.0,
+          "populationSize": 1,
+          "retained": 1,
+          "unmutatedOffspring": 0,
+          "mutationSlots": 0,
+          "successfulMutations": 0,
+          "failedMutations": 0,
+          "evaluatedIndividuals": 1
+        }
+      ]
+    }
+  }
+}

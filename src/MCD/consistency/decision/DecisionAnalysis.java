@@ -8,11 +8,14 @@ import java.util.List;
 
 /** Immutable in-memory results; the external JSON schema is defined separately. */
 public record DecisionAnalysis(MatrixInput input, Path alternativesFile, AlternativeTable table,
-                               List<List<Double>> normalized, List<Scenario> scenarios) {
+                               List<List<Double>> normalized, List<Scenario> scenarios, CoggerYuAdapter.Result coggerYu) {
     public DecisionAnalysis {
         normalized=normalized.stream().map(List::copyOf).toList(); scenarios=List.copyOf(scenarios);
     }
 
+    public DecisionAnalysis(MatrixInput input,Path alternativesFile,AlternativeTable table,List<List<Double>> normalized,List<Scenario> scenarios) {
+        this(input,alternativesFile,table,normalized,scenarios,null);
+    }
     public enum Kind { ORIGINAL, COSINE, GA_UPPER_ONLY, GA_BIDIRECTIONAL }
     public record Scenario(Kind kind, PairwiseComparisonMatrix matrix, double ci, double k,
                            PerronWeights.Result priorities, WeightedRanking.Result ranking,

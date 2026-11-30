@@ -155,6 +155,29 @@ GA `UPPER_ONLY` выбирает A, `BIDIRECTIONAL` — C для заданно�
 Формулы и схема: [DECISION](docs/DECISION.md). Экспорт включает `criterion_weights.csv`,
 `alternative_scores.csv`, `ranking_comparison.csv`, матрицы и подробные истории в `corrections/`.
 
+## Сопоставление с исходным Cogger–Yu
+
+Опция `decision --include-cogger-yu` добавляет пятый сценарий. Соседние оценки
+должны точно представляться в исходной шкале P=2: 16,8,4,2,1,1/2,1/4,1/8,1/16.
+Округление и подбор основания шкалы не выполняются. Прежний пример с соседним
+значением 3 работает без этой опции, а с ней возвращает понятную ошибку.
+
+```text
+java -jar dist/decision-helper.jar decision --matrix examples/decision/cogger_yu/consistent_3x3.csv --alternatives examples/decision/cogger_yu/alternatives_3x3.csv --directions max,min,max --include-cogger-yu --seed 42 --min-comparison 0.0625 --max-comparison 16 --output-dir results/demo-cogger-yu
+java -jar dist/decision-helper.jar verify --expected examples/decision/cogger_yu/expected/consistent_3x3 --actual results/demo-cogger-yu
+```
+
+С общей нормализацией веса Cogger–Yu дают лидера C, веса Перрона — A;
+собственная процедура исходного приложения даёт B. Матрицы при этом совпадают.
+Пятый сценарий в общей таблице использует **исходные веса Cogger–Yu с общей
+интеграционной процедурой**; его собственные баллы и рейтинг экспортируются отдельно.
+Это позволяет различать влияние весов и оценивания объектов.
+
+Cogger–Yu использует n−1 соседних сравнений; корректоры — n(n−1)/2 сравнений полной МПС.
+Историческая рекурсия верхнего треугольника при n≥4 может оставлять противоречия:
+при соседних 2,2,2 она даёт a14=16, а не транзитивное 8. Формула сохранена буквально.
+[Полный эксперимент на трёх примерах, формулы, таблицы и ограничения](docs/COGGER_YU_COMPARISON.md).
+
 ## Самостоятельная сборка
 
 Linux/macOS:

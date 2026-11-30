@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "java": "OpenJDK 17.0.21, Ubuntu 24.04",
+  "junit": {
+    "tests": 283,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "addedTests": 29,
+  "preservedScientificAndOldExpectedFiles": 433,
+  "unchangedMathKernels": [
+    "src/MCD/consistency/ConsistencyMetrics.java",
+    "src/MCD/consistency/PairwiseComparisonMatrix.java",
+    "src/MCD/consistency/CosineConsistencyCorrector.java",
+    "src/MCD/consistency/GeneticConsistencyCorrector.java",
+    "src/MCD/consistency/GeneticOperators.java",
+    "src/MCD/consistency/decision/PerronWeights.java",
+    "src/MCD/consistency/decision/WeightedRanking.java"
+  ],
+  "nativeFullStdoutMatchesOldJarForCriteria": [
+    3,
+    4
+  ],
+  "nativeCustomBase3AlsoUnchanged": true,
+  "distributionCopyContainsOnlyJarAndExamples": true,
+  "windowsTested": false,
+  "commands": [
+    {
+      "args": [
+        "decision",
+        "--help"
+      ],
+      "returnCode": 0,
+      "offlineNetworkNamespace": true
+    },
+    {
+      "args": [
+        "decision",
+        "--matrix",
+        "examples/decision/cogger_yu/multiple_conflicts_4x4.csv",
+        "--alternatives",
+        "examples/decision/cogger_yu/alternatives_4criteria.csv",
+        "--directions",
+        "max,min,max,max",
+        "--include-cogger-yu",
+        "--seed",
+        "42",
+        "--min-comparison",
+        "0.0625",
+        "--max-comparison",
+        "16",
+        "--output-dir",
+        "results/five-1796068643130413825"
+      ],
+      "returnCode": 0,
+      "offlineNetworkNamespace": true
+    },
+    {
+      "args": [
+        "verify",
+        "--expected",
+        "examples/decision/cogger_yu/expected/multiple_conflicts_4x4",
+        "--actual",
+        "results/five-1796068643130413825"
+      ],
+      "returnCode": 0,
+      "offlineNetworkNamespace": true
+    },
+    {
+      "args": [
+        "decision",
+        "--matrix",
+        "examples/input/criteria_3x3.csv",
+        "--alternatives",
+        "examples/input/alternatives_3x3.csv",
+        "--directions",
+        "max,min,max",
+        "--seed",
+        "42",
+        "--output-dir",
+        "results/old-four-1796068643130413825"
+      ],
+      "returnCode": 0,
+      "offlineNetworkNamespace": true
+    },
+    {
+      "args": [
+        "verify",
+        "--expected",
+        "examples/expected/decision",
+        "--actual",
+        "results/old-four-1796068643130413825"
+      ],
+      "returnCode": 0,
+      "offlineNetworkNamespace": true
+    },
+    {
+      "args": [
+        "decision",
+        "--matrix",
+        "examples/input/criteria_3x3.csv",
+        "--alternatives",
+        "examples/input/alternatives_3x3.csv",
+        "--directions",
+        "max,min,max",
+        "--seed",
+        "42",
+        "--include-cogger-yu",
+        "--output-dir",
+        "results/incompatible-1796068643130413825"
+      ],
+      "returnCode": 2,
+      "offlineNetworkNamespace": true
+    },
+    {
+      "args": [
+        "original"
+      ],
+      "returnCode": 0,
+      "offlineNetworkNamespace": true
+    },
+    {
+      "args": [
+        "verify",
+        "--expected",
+        "examples/decision/cogger_yu/expected/multiple_conflicts_4x4",
+        "--actual",
+        "results/five-1796068643130413825"
+      ],
+      "returnCode": 2,
+      "offlineNetworkNamespace": true
+    }
+  ],
+  "jarSha256": "2dbfac64294ca08c07db5ee091eb9a2b71352b3b714d642e8b3d93c86829effa",
+  "jarBytes": 701222
+}

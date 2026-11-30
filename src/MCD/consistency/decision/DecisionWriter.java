@@ -15,6 +15,7 @@ public final class DecisionWriter {
     public void write(DecisionAnalysis analysis, Path output) throws IOException {
         // Preflight ALL destinations against BOTH input files, including links, before writing anything.
         List<String> files=new ArrayList<>(List.of("result.json","criterion_weights.csv","alternative_scores.csv","ranking_comparison.csv"));
+        if(analysis.coggerYu()!=null)files.addAll(CoggerYuExport.FILES);
         for(var s:analysis.scenarios()) {
             files.add(s.matrixCsv());
             if(s.correction()!=null) for(String file:List.of("result.json","original_matrix.csv",s.correction().cosine()!=null?"cosine_corrected.csv":"genetic_corrected.csv"))
@@ -30,6 +31,7 @@ public final class DecisionWriter {
         StringBuilder weights=new StringBuilder("scenario,criterion,direction,weight,delta_weight\n");
         StringBuilder scores=new StringBuilder("scenario,alternative,score,delta_score\n");
         StringBuilder ranks=new StringBuilder("scenario,alternative,original_rank,rank,delta_rank,winner\n");
+        if(analysis.coggerYu()!=null)CoggerYuExport.appendCommonCsv(analysis,weights,scores,ranks);
         for(var s:analysis.scenarios()) {
             for(int j=0;j<analysis.table().criterionCount();j++) weights.append(s.kind()).append(',').append(analysis.table().criteria().get(j)).append(',')
                     .append(analysis.table().directions().get(j)).append(',').append(s.priorities().weights().get(j)).append(',').append(s.weightChanges().get(j)).append('\n');
@@ -42,6 +44,7 @@ public final class DecisionWriter {
             write(output.resolve(s.matrixCsv()),matrixCsv(s.matrix().toArray()));
             if(s.correction()!=null) new ResultWriter().write(s.correction(),output.resolve(s.correctionDirectory()));
         }
+        if(analysis.coggerYu()!=null)CoggerYuExport.write(analysis,output);
         write(output.resolve("criterion_weights.csv"),weights.toString()); write(output.resolve("alternative_scores.csv"),scores.toString());
         write(output.resolve("ranking_comparison.csv"),ranks.toString());
         write(output.resolve("result.json"),new GsonBuilder().setPrettyPrinting().serializeNulls().disableHtmlEscaping().create().toJson(json)+"\n");

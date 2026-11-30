@@ -1,0 +1,16 @@
+scenario,alternative,original_rank,rank,delta_rank,winner
+COGGER_YU_ORIGINAL,A,3,1,-2,true
+COGGER_YU_ORIGINAL,B,2,2,0,false
+COGGER_YU_ORIGINAL,C,1,3,2,false
+ORIGINAL,A,3,3,0,false
+ORIGINAL,B,2,2,0,false
+ORIGINAL,C,1,1,0,true
+COSINE,A,3,3,0,false
+COSINE,B,2,2,0,false
+COSINE,C,1,1,0,true
+GA_UPPER_ONLY,A,3,3,0,false
+GA_UPPER_ONLY,B,2,2,0,false
+GA_UPPER_ONLY,C,1,1,0,true
+GA_BIDIRECTIONAL,A,3,3,0,false
+GA_BIDIRECTIONAL,B,2,2,0,false
+GA_BIDIRECTIONAL,C,1,1,0,true

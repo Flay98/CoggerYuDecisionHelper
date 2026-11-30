@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "seed": 42,
+  "range": [
+    0.0625,
+    16
+  ],
+  "population": 1000,
+  "maxGenerations": 100,
+  "maxIterations": 100,
+  "targetCi": 0.1,
+  "targetK": 0.3,
+  "maxMutationAttempts": 64,
+  "jarSha256": "2dbfac64294ca08c07db5ee091eb9a2b71352b3b714d642e8b3d93c86829effa",
+  "jarBytes": 701222,
+  "runs": [
+    {
+      "case": "consistent_3x3",
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "decision",
+        "--matrix",
+        "examples/decision/cogger_yu/consistent_3x3.csv",
+        "--alternatives",
+        "examples/decision/cogger_yu/alternatives_3x3.csv",
+        "--directions",
+        "max,min,max",
+        "--include-cogger-yu",
+        "--seed",
+        "42",
+        "--min-comparison",
+        "0.0625",
+        "--max-comparison",
+        "16",
+        "--output-dir",
+        "results/cogger-yu-final-table/consistent_3x3"
+      ],
+      "expected": "examples/decision/cogger_yu/expected/consistent_3x3",
+      "verifiedOffline": true
+    },
+    {
+      "case": "one_conflict_3x3",
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "decision",
+        "--matrix",
+        "examples/decision/cogger_yu/one_conflict_3x3.csv",
+        "--alternatives",
+        "examples/decision/cogger_yu/alternatives_3x3.csv",
+        "--directions",
+        "max,min,max",
+        "--include-cogger-yu",
+        "--seed",
+        "42",
+        "--min-comparison",
+        "0.0625",
+        "--max-comparison",
+        "16",
+        "--output-dir",
+        "results/cogger-yu-final-table/one_conflict_3x3"
+      ],
+      "expected": "examples/decision/cogger_yu/expected/one_conflict_3x3",
+      "verifiedOffline": true
+    },
+    {
+      "case": "multiple_conflicts_4x4",
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "decision",
+        "--matrix",
+        "examples/decision/cogger_yu/multiple_conflicts_4x4.csv",
+        "--alternatives",
+        "examples/decision/cogger_yu/alternatives_4criteria.csv",
+        "--directions",
+        "max,min,max,max",
+        "--include-cogger-yu",
+        "--seed",
+        "42",
+        "--min-comparison",
+        "0.0625",
+        "--max-comparison",
+        "16",
+        "--output-dir",
+        "results/cogger-yu-final-table/multiple_conflicts_4x4"
+      ],
+      "expected": "examples/decision/cogger_yu/expected/multiple_conflicts_4x4",
+      "verifiedOffline": true
+    }
+  ],
+  "nativeRegression": [
+    {
+      "criteria": 3,
+      "stdoutExactlyMatchesPrechangeJar": true
+    },
+    {
+      "criteria": 4,
+      "stdoutExactlyMatchesPrechangeJar": true
+    }
+  ],
+  "nativeCustomBase3Regression": true
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "indexBase": 0,
+  "name": "multiple_conflicts_4x4.csv",
+  "size": 4,
+  "inputFile": "/home/yan-kovalenko/IdeaProjects/lab_1_5/examples/decision/cogger_yu/multiple_conflicts_4x4.csv",
+  "methods": [
+    "genetic"
+  ],
+  "matrix": [
+    [
+      1.0,
+      2.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.5,
+      1.0,
+      2.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.5,
+      1.0
+    ]
+  ],
+  "originalMatrixCsv": "original_matrix.csv",
+  "initialMetrics": {
+    "ci": 0.10337134202317493,
+    "k": 0.75
+  },
+  "results": {
+    "genetic": {
+      "algorithm": "Sayadi-Janicki (2026), Algorithm 1",
+      "status": "TARGET_REACHED",
+      "detail": "Best K is strictly below the target",
+      "initialMetrics": {
+        "ci": 0.10337134202317493,
+        "k": 0.75
+      },
+      "finalMetrics": {
+        "ci": 0.005417636566806235,
+        "k": 0.29332934832876645
+      },
+      "parameters": {
+        "populationSize": 1000,
+        "maxGenerations": 100,
+        "targetK": 0.3,
+        "minimumComparison": 0.0625,
+        "maximumComparison": 16.0,
+        "seed": 42,
+        "maxMutationAttempts": 64,
+        "mutationMode": "UPPER_ONLY"
+      },
+      "seed": 42,
+      "generations": 4,
+      "evaluatedIndividuals": 4600,
+      "changedComparisons": 3,
+      "elapsedMillis": 35.065099,
+      "matrix": [
+        [
+          1.0,
+          2.0,
+          1.0,
+          1.413341303342467
+        ],
+        [
+          0.5,
+          1.0,
+          0.7059504511397885,
+          1.0
+        ],
+        [
+          1.0,
+          1.4165300105488359,
+          1.0,
+          1.563439093667375
+        ],
+        [
+          0.707543179863958,
+          1.0,
+          0.6396155782789656,
+          1.0
+        ]
+      ],
+      "matrixCsv": "genetic_corrected.csv",
+      "history": [
+        {
+          "generation": 0,
+          "bestK": 0.6669394889877192,
+          "populationSize": 1000,
+          "retained": 1,
+          "unmutatedOffspring": 0,
+          "mutationSlots": 999,
+          "successfulMutations": 999,
+          "failedMutations": 0,
+          "evaluatedIndividuals": 1000
+        },
+        {
+          "generation": 1,
+          "bestK": 0.5652966813503829,
+          "populationSize": 1000,
+          "retained": 100,
+          "unmutatedOffspring": 90,
+          "mutationSlots": 810,
+          "successfulMutations": 810,
+          "failedMutations": 0,
+          "evaluatedIndividuals": 1900
+        },
+        {
+          "generation": 2,
+          "bestK": 0.5232122352109888,
+          "populationSize": 1000,
+          "retained": 100,
+          "unmutatedOffspring": 90,
+          "mutationSlots": 810,
+          "successfulMutations": 810,
+          "failedMutations": 0,
+          "evaluatedIndividuals": 2800
+        },
+        {
+          "generation": 3,
+          "bestK": 0.39849779645247063,
+          "populationSize": 1000,
+          "retained": 100,
+          "unmutatedOffspring": 90,
+          "mutationSlots": 810,
+          "successfulMutations": 810,
+          "failedMutations": 0,
+          "evaluatedIndividuals": 3700
+        },
+        {
+          "generation": 4,
+          "bestK": 0.29332934832876645,
+          "populationSize": 1000,
+          "retained": 100,
+          "unmutatedOffspring": 90,
+          "mutationSlots": 810,
+          "successfulMutations": 810,
+          "failedMutations": 0,
+          "evaluatedIndividuals": 4600
+        }
+      ]
+    }
+  }
+}

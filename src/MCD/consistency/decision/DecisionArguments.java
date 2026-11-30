@@ -10,10 +10,23 @@ import java.util.List;
 
 /** Input-specific options plus delegation to the existing mathematical configuration parser. */
 public record DecisionArguments(Path matrix, Path alternatives, Path outputDirectory, List<Direction> directions,
-                                List<String> criterionOrder, CliArguments correction, boolean help) {
+                                List<String> criterionOrder, CliArguments correction, boolean help, boolean includeCoggerYu) {
     public DecisionArguments { directions=List.copyOf(directions); criterionOrder=List.copyOf(criterionOrder); }
 
+    /** Compatibility constructor for clients using the original four-scenario configuration. */
+    public DecisionArguments(Path matrix,Path alternatives,Path outputDirectory,List<Direction> directions,
+                             List<String> criterionOrder,CliArguments correction,boolean help) {
+        this(matrix,alternatives,outputDirectory,directions,criterionOrder,correction,help,false);
+    }
     public static DecisionArguments parse(String[] args) {
+        var filtered=new ArrayList<String>();boolean include=false;
+        for(String arg:args) {
+            if(arg.equals("--include-cogger-yu")) {
+                if(include)throw new IllegalArgumentException("Duplicate argument: --include-cogger-yu");
+                include=true;
+            } else filtered.add(arg);
+        }
+        args=filtered.toArray(String[]::new);
         var supported=new HashSet<>(CliArguments.correctionOptionNames());
         supported.addAll(List.of("--matrix","--alternatives","--directions","--criterion-order","--output-dir"));
         var parsed=CliOptions.parse(args,supported); var values=parsed.values();
@@ -33,7 +46,7 @@ public record DecisionArguments(Path matrix, Path alternatives, Path outputDirec
         var directions=values.containsKey("--directions")?Direction.parse(values.get("--directions")):List.<Direction>of();
         var order=values.containsKey("--criterion-order")?Arrays.stream(values.get("--criterion-order").split(",",-1)).map(String::trim).toList():List.<String>of();
         if(order.stream().anyMatch(String::isBlank)) throw new IllegalArgumentException("Empty criterion in --criterion-order");
-        return new DecisionArguments(matrix,alternatives,output,directions,order,correction,parsed.help());
+        return new DecisionArguments(matrix,alternatives,output,directions,order,correction,parsed.help(),include);
     }
 
     public static String usage() {
@@ -49,11 +62,12 @@ public record DecisionArguments(Path matrix, Path alternatives, Path outputDirec
                   --max-comparison NUMBER  Override upper bound for all correction configurations
                   --cosine-target-ci NUMBER --genetic-target-k NUMBER
                   --max-iterations INTEGER --max-generations INTEGER --population INTEGER
+                  --include-cogger-yu      Add exact legacy P=2 scale binding, weights and native scores
                   --help                   Show help without reading or writing files
                 Mathematical defaults and validation are shared with runConsistency:
                 CI <= 0.1; K < 0.3; 100 iterations/generations; population 1000; 64 mutation attempts.
                 Without explicit bounds: cosine has no extra scale; genetic uses [1/7,7].
-                Always four independent scenarios: original, cosine, GA UPPER_ONLY, GA BIDIRECTIONAL.
+                Default four independent scenarios: original, cosine, GA UPPER_ONLY, GA BIDIRECTIONAL.
                 Criterion order is positional: row/column j of the PCM is header criterion j.
                 Weights = principal RIGHT eigenvector; column normalization + weighted sum.
                 This is a separate decision procedure, NOT the original Cogger-Yu algorithm.

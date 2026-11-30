@@ -61,12 +61,20 @@ public class Ranker {
     }
 
     private static void CoggerYuRankObjects(Double[][] data, String[] head, Scanner in, Integer[] attributeAnswers, Integer[] optimization){
+        var result = computeCoggerYu(data, head, attributeAnswers, optimization, P, AdditionalInfo);
+        double[] scores = result.scores();
+        for(int i = 0; i < scores.length; i++) System.out.printf("g%d score: %f\n", i+1, scores[i]);
+    }
+
+    /** Same operations as the original console path; explicit settings allow an isolated adapter. */
+    public static CoggerYuComputation computeCoggerYu(Double[][] data, String[] head,
+            Integer[] attributeAnswers, Integer[] optimization, double preferenceBase, boolean additionalInfo){
         double[][] pairComparison = new double[head.length][head.length];
         for(int i = 0; i < head.length; i++){
             for(int j = i; j >= 0; j--){
                 if(j == i) pairComparison[j][i] = 1d;
                 else {
-                    if(j == i - 1) pairComparison[j][i] = answerToRelation(attributeAnswers[i-1]);
+                    if(j == i - 1) pairComparison[j][i] = Math.pow(preferenceBase, -attributeAnswers[i-1]+5);
                     else pairComparison[j][i] = pairComparison[j][i-1]*pairComparison[j+1][i];
                 }
             }
@@ -74,8 +82,8 @@ public class Ranker {
 
         Matrix mulmat = new Matrix(MCD.Matrix.СoggerDiagonalMatrix(head.length).GetPrimitive()).times(new Matrix(pairComparison));
         Matrix attributeWeights = new Matrix(VerticalNormalize(mulmat.times(new Matrix(EigenValues(mulmat))).getArray()));
-        if(AdditionalInfo) printMatrix(pairComparison, "Матрица парных сравнений");
-        if(AdditionalInfo) printMatrix(attributeWeights.getArray(), "Веса признаков");
+        if(additionalInfo) printMatrix(pairComparison, "Матрица парных сравнений");
+        if(additionalInfo) printMatrix(attributeWeights.getArray(), "Веса признаков");
 
         double[][][] objectsPairComparison = new double[head.length][data.length][data.length];
         Matrix[] objectsMulMat = new Matrix[head.length];
@@ -95,7 +103,7 @@ public class Ranker {
                     objectsPairComparison[k][i][j] = data[i][k]/data[j][k];
 
             objectsMulMat[k] = new Matrix(objectsPairComparison[k]);
-            if(AdditionalInfo){
+            if(additionalInfo){
                 System.out.println("Матрица парных сравнений объектов по "+head[k]);
                 objectsMulMat[k].print(5, 5);
             }
@@ -114,7 +122,7 @@ public class Ranker {
         }
 
         var result = new Matrix(normalizedObjects).transpose().times(attributeWeights).getColumnPackedCopy();
-        for(int i = 0; i < result.length; i++) System.out.printf("g%d score: %f\n", i+1, result[i]);
+        return new CoggerYuComputation(pairComparison, attributeWeights.getColumnPackedCopy(), normalizedObjects, result);
     }
 
     public static double[][] EigenValues(Matrix matrix){

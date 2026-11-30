@@ -45,7 +45,7 @@ public final class DemoCli {
                 var input=new MatrixFileReader().read(p.matrix());
                 var table=new AlternativesReader().read(p.alternatives(),p.directions(),input.matrix().size());
                 var analysis=new DecisionRunner().analyze(input,p.alternatives(),table,p);
-                Path output=DemoOutputs.create(explicitOutput(tail),DemoOutputs.stem(p.matrix()),command,"both-mutations");
+                Path output=DemoOutputs.create(explicitOutput(tail),DemoOutputs.stem(p.matrix()),command,p.includeCoggerYu()?"with-cogger-yu":"both-mutations");
                 new DecisionWriter().write(analysis,output);DemoReport.initial(input,out);DemoReport.decision(analysis,output,out);return 0;
             }
             if(tail.length==0) {out.print(help(command));return 0;}
@@ -105,6 +105,7 @@ public final class DemoCli {
                   --max-generations ЦЕЛОЕ      По умолчанию 100
                   --population ЦЕЛОЕ           По умолчанию 1000
                 genetic/compare: --mutation-mode UPPER_ONLY (по умолчанию) | BIDIRECTIONAL
+                decision: --include-cogger-yu добавляет исходные веса и собственные баллы Cogger–Yu (шкала P=2)
                 decision: --criterion-order speed,cost,accuracy (необязательная проверка порядка)
                 Вывод: --output-dir НОВЫЙ_КАТАЛОГ; по умолчанию results/вход/команда/режим/run-NNNNNN.
                 Повторные запуски разделены; непустой явно заданный каталог отклоняется.

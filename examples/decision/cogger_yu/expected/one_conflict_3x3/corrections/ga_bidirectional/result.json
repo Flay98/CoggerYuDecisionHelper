@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "indexBase": 0,
+  "name": "one_conflict_3x3.csv",
+  "size": 3,
+  "inputFile": "/home/yan-kovalenko/IdeaProjects/lab_1_5/examples/decision/cogger_yu/one_conflict_3x3.csv",
+  "methods": [
+    "genetic"
+  ],
+  "matrix": [
+    [
+      1.0,
+      2.0,
+      1.0
+    ],
+    [
+      0.5,
+      1.0,
+      2.0
+    ],
+    [
+      1.0,
+      0.5,
+      1.0
+    ]
+  ],
+  "originalMatrixCsv": "original_matrix.csv",
+  "initialMetrics": {
+    "ci": 0.1086807884578187,
+    "k": 0.75
+  },
+  "results": {
+    "genetic": {
+      "algorithm": "Sayadi-Janicki (2026), Algorithm 1",
+      "status": "TARGET_REACHED",
+      "detail": "Best K is strictly below the target",
+      "initialMetrics": {
+        "ci": 0.1086807884578187,
+        "k": 0.75
+      },
+      "finalMetrics": {
+        "ci": 1.7683759860886994E-6,
+        "k": 0.005625989940256489
+      },
+      "parameters": {
+        "populationSize": 1000,
+        "maxGenerations": 100,
+        "targetK": 0.3,
+        "minimumComparison": 0.0625,
+        "maximumComparison": 16.0,
+        "seed": 42,
+        "maxMutationAttempts": 64,
+        "mutationMode": "BIDIRECTIONAL"
+      },
+      "seed": 42,
+      "generations": 1,
+      "evaluatedIndividuals": 1900,
+      "changedComparisons": 2,
+      "elapsedMillis": 8.99293,
+      "matrix": [
+        [
+          1.0,
+          0.7123153059497885,
+          1.4326909165837742
+        ],
+        [
+          1.403872683413166,
+          1.0,
+          2.0
+        ],
+        [
+          0.6979872549094414,
+          0.5,
+          1.0
+        ]
+      ],
+      "matrixCsv": "genetic_corrected.csv",
+      "history": [
+        {
+          "generation": 0,
+          "bestK": 0.5001523269651575,
+          "populationSize": 1000,
+          "retained": 1,
+          "unmutatedOffspring": 0,
+          "mutationSlots": 999,
+          "successfulMutations": 999,
+          "failedMutations": 0,
+          "evaluatedIndividuals": 1000
+        },
+        {
+          "generation": 1,
+          "bestK": 0.005625989940256489,
+          "populationSize": 1000,
+          "retained": 100,
+          "unmutatedOffspring": 90,
+          "mutationSlots": 810,
+          "successfulMutations": 810,
+          "failedMutations": 0,
+          "evaluatedIndividuals": 1900
+        }
+      ]
+    }
+  }
+}

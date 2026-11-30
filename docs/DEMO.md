@@ -109,3 +109,23 @@ java -jar dist/decision-helper.jar reproduce --output-dir results/video/reproduc
 Рекомендуемый финальный комментарий: программа включает автономный запуск,
 проверяемые числовые примеры и сохранённые исследовательские результаты;
 снижение несогласованности может менять рейтинг, но не заменяет содержательную оценку эксперта.
+
+## Дополнительные 30–45 секунд: исходный Cogger–Yu
+
+Этот блок можно включить вместо необязательного короткого запуска reproduce,
+сохранив общий хронометраж около 5–7 минут. Открыть согласованную МПС
+`examples/decision/cogger_yu/consistent_3x3.csv`: соседние оценки равны 2.
+
+```text
+java -jar dist/decision-helper.jar decision --matrix examples/decision/cogger_yu/consistent_3x3.csv --alternatives examples/decision/cogger_yu/alternatives_3x3.csv --directions max,min,max --include-cogger-yu --seed 42 --min-comparison 0.0625 --max-comparison 16 --output-dir results/video/cogger-yu
+java -jar dist/decision-helper.jar verify --expected examples/decision/cogger_yu/expected/consistent_3x3 --actual results/video/cogger-yu
+```
+
+Показать `comparison.csv` — пять сценариев. Все аналитические МПС совпадают,
+CI≈0, K=0, но веса различаются: Cogger–Yu ≈(0.530806,0.298578,0.170616),
+Перрон ≈(0.571429,0.285714,0.142857). При общей процедуре лидеры C и A;
+собственная процедура исходной программы выбирает B — показать
+`cogger_yu_native_scores.csv`. Объяснить: различаются два фактора — вычисление
+весов и оценивание объектов; построение по соседним оценкам не является коррекцией полной МПС.
+При n≥4 в исходной реализации есть нетранзитивная рекурсия: это отмечено, но не исправлено.
+[Три полных эксперимента](COGGER_YU_COMPARISON.md).

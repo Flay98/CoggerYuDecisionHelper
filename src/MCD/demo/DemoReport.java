@@ -79,7 +79,8 @@ public final class DemoReport {
     }; }
     static void decision(DecisionAnalysis a, Path output, PrintStream out) {
         out.println("\nВЕСА КРИТЕРИЕВ И РАНЖИРОВАНИЕ АЛЬТЕРНАТИВ");
-        out.println("Отдельная процедура: правый вектор Перрона + нормализация столбцов + взвешенная сумма.");
+        CoggerYuExport.print(a,out);
+        out.println("Для четырёх сценариев полной МПС: правый вектор Перрона + нормализация столбцов + взвешенная сумма.");
         out.println("Критерии по порядку: "+a.table().criteria()+"; направления: "+a.table().directions());
         for(var s:a.scenarios()) {
             out.printf(Locale.ROOT,"%n%s: CI=%.12g, K=%.12g, изменено=%d, D=%.9g, статус=%s (%s)%n",s.kind(),s.ci(),s.k(),s.changedComparisons(),ResearchMetrics.logDeviation(a.input().matrix(),s.matrix()),s.status(),statusText(s.status()));
