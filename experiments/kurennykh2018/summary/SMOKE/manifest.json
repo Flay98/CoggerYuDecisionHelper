@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "profile": "SMOKE",
+  "status": "COMPLETE",
+  "planSha256": "6b80d52de6f51efefdaedc5948abd2bacd1e837f2164c45f61fe7868698217eb",
+  "expectedMatrices": 40,
+  "completedMatrices": 40,
+  "warmups": 80,
+  "wallSeconds": 1.984456511,
+  "inputArchive": "inputs/SMOKE/matrices.jsonl.gz",
+  "outputArchive": "outputs/SMOKE/results.jsonl.gz",
+  "inputArchiveSha256": "b4829af15849432ce69745ea54a37057fa5cff338f88bcfc6ac0328063bd3cfc",
+  "outputArchiveSha256": "67f056fe7b88141159bb958196fb6ab6c3dd48da2cd2e8f03e80ce9f20fc1d4e",
+  "referenceSha256": "c291a1817a2c9ede3ce9b818f6b26c78cd1da7043f6da07dd8a8bc956fb0bfba",
+  "protocolSha256": "1902b7292a301fd4b757f017b1747f4db1c5224026dfd513ab956e4657982374",
+  "failureId": null,
+  "failureReason": null
+}

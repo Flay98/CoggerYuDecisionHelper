@@ -1,0 +1,498 @@
+{
+  "date": "2026-11-30",
+  "platform": "Ubuntu 24.04 / OpenJDK 17.0.21",
+  "jarBytes": 682600,
+  "jarSha256": "898593e35f99195741409ae9f0e1b27996753fc7d033519f451bd69981d9421b",
+  "cleanZipFiles": 576,
+  "runtimeUsesGradlePythonOrBuildClasspath": false,
+  "networkIsolation": "Every java command executed under unshare -Urn; no external network interfaces",
+  "unicodeAndSpaces": true,
+  "windowsTested": false,
+  "macOSTested": false,
+  "commands": [
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "help"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.02853407500015237
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.027010854000081963
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "analyze",
+        "--help"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.031103889000178242
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "cosine",
+        "--help"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.0303891419998763
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "genetic",
+        "--help"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.029647333000184517
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "compare",
+        "--help"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.026844950999930006
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "decision",
+        "--help"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.026955206999900838
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "reproduce",
+        "--help"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.029296956000052887
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "original",
+        "--help"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.026144701000021087
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "verify",
+        "--help"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.029939666000018406
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "analyze",
+        "--input",
+        "examples/input/inconsistent_3x3.csv"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.10560428700000557
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "cosine",
+        "--input",
+        "examples/input/inconsistent_3x3.csv"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.13738783700000567
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "genetic",
+        "--input",
+        "examples/input/inconsistent_3x3.csv",
+        "--seed",
+        "42"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.15200759000003927
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "compare",
+        "--input",
+        "examples/input/inconsistent_3x3.csv",
+        "--seed",
+        "42",
+        "--output-dir",
+        "results/compare"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.14614174899998034
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "compare",
+        "--input",
+        "examples/input/inconsistent_3x3.csv",
+        "--seed",
+        "42",
+        "--both-mutations"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.17303458100013813
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "compare",
+        "--input",
+        "examples/input/inconsistent_3x3.csv",
+        "--seed",
+        "42",
+        "--mutation-mode",
+        "BIDIRECTIONAL",
+        "--both-mutations"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.17552624900008595
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "verify",
+        "--expected",
+        "examples/expected/inconsistent_3x3",
+        "--actual",
+        "results/compare"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.10087094599998636
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "compare",
+        "--input",
+        "examples/input/consistent_3x3.csv",
+        "--seed",
+        "42",
+        "--output-dir",
+        "results/consistent"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.11883880900018085
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "verify",
+        "--expected",
+        "examples/expected/consistent_3x3",
+        "--actual",
+        "results/consistent"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.09220170899993718
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "genetic",
+        "--input",
+        "examples/input/sayadi_4x4.csv",
+        "--seed",
+        "42",
+        "--mutation-mode",
+        "BIDIRECTIONAL",
+        "--min-comparison",
+        "0.1111111111111111",
+        "--max-comparison",
+        "9"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.13446104900003775
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "compare",
+        "--input",
+        "examples/input/sayadi_4x4.csv",
+        "--seed",
+        "42",
+        "--output-dir",
+        "results/sayadi",
+        "--min-comparison",
+        "0.1111111111111111",
+        "--max-comparison",
+        "9"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.15468832200008364
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "verify",
+        "--expected",
+        "examples/expected/sayadi_4x4",
+        "--actual",
+        "results/sayadi"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.09311096599981283
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "compare",
+        "--input",
+        "examples/input/sayadi_4x4.json",
+        "--seed",
+        "42",
+        "--output-dir",
+        "results/sayadi-json",
+        "--min-comparison",
+        "0.1111111111111111",
+        "--max-comparison",
+        "9"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.15490098399982344
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "decision",
+        "--matrix",
+        "examples/input/criteria_3x3.csv",
+        "--alternatives",
+        "examples/input/alternatives_3x3.csv",
+        "--directions",
+        "max,min,max",
+        "--seed",
+        "42",
+        "--output-dir",
+        "results/decision"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.2203407460001472
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "verify",
+        "--expected",
+        "examples/expected/decision",
+        "--actual",
+        "results/decision"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.10650976900001297
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "reproduce"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.47054164700011825
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "original"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.0502195159999701
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "compare",
+        "--input",
+        "Вход с пробелами.csv",
+        "--seed",
+        "42",
+        "--output-dir",
+        "results/Результат с пробелами"
+      ],
+      "returnCode": 0,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.15516766899986578
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "compare",
+        "--input",
+        "examples/input/inconsistent_3x3.csv",
+        "--seed",
+        "42",
+        "--output-dir",
+        "results/compare"
+      ],
+      "returnCode": 2,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.09095163100005266
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "cosine",
+        "--input",
+        "examples/input/inconsistent_3x3.csv",
+        "--output-dir",
+        "examples/expected/inconsistent_3x3"
+      ],
+      "returnCode": 2,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.07288063099986175
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "genetic",
+        "--input",
+        "examples/input/sayadi_4x4.csv",
+        "--seed",
+        "42"
+      ],
+      "returnCode": 2,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.09281367900007353
+    },
+    {
+      "command": [
+        "java",
+        "-jar",
+        "dist/decision-helper.jar",
+        "analyze",
+        "--input",
+        "missing.csv"
+      ],
+      "returnCode": 1,
+      "network": "isolated user+network namespace: unshare -Urn",
+      "seconds": 0.04181162600002608
+    }
+  ],
+  "junit": {
+    "tests": 254,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jarRebuiltDeterministically": true,
+  "legacyGradleCommandsVerified": [
+    "runConsistency --args=--help",
+    "runDecision --args=--help",
+    "reproduceArticles --args=build/validation/reproduction",
+    "run (stdin: 1)"
+  ],
+  "gradleBuild": "clean build prepareDist: passed; test --rerun-tasks prepareDist: passed",
+  "existingSourceTestsAndResearchUnchanged": 489
+}

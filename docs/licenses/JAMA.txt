@@ -1,0 +1,6 @@
+JAMA — Java Matrix Package
+Source: https://math.nist.gov/javanumerics/jama/ (Copyright Notice, checked 2026-11-30)
+
+JAMA was jointly developed by The MathWorks and NIST and released to the public domain.
+The authors provide no warranty and accept no responsibility for third-party use.
+The repository retains the original Java sources and their author comments.

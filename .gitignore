@@ -2,7 +2,7 @@
 .gradle/
 build/
 
-# Legacy compiler output (already tracked files are intentionally retained)
+# Legacy compiler output
 out/
 *.class
 
@@ -31,3 +31,14 @@ __pycache__/
 /experiments/kurennykh2018/outputs/
 /experiments/kurennykh2018/figures/SMOKE/
 /experiments/kurennykh2018/summary/**/runs.partial.csv
+
+# IDEs, local environments and user runs
+.idea/
+.PVS-Studio/
+*.iml
+.venv/
+.pytest_cache/
+/results/
+/experiments/comparison/inputs/PILOT/
+/experiments/comparison/inputs/SMOKE/
+# dist/*.jar and examples/expected are intentionally versioned.

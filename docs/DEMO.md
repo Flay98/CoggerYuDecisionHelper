@@ -1,100 +1,111 @@
-# Демонстрация за 3–5 минут
+# Сценарий видео: 5–7 минут
 
-Команды выполняются из корня проекта на JDK 17. Для основной демонстрации
-нужны только Java и Gradle Wrapper; JAR зависимостей уже находятся в `lib`.
-При первом запуске Wrapper загружает Gradle, время зависит от сети; сделайте
-это до защиты. IntelliJ, Python и изменение исходников для этой части не нужны.
+Предварительное условие: Java 17 установлена, готовый JAR включён в скачиваемую
+версию репозитория. Установка среды и сборка в обязательную часть видео не входят.
+Все команды выполняются из корня распакованного проекта. Каталог `results/video`
+перед записью не должен содержать предыдущих запусков: при повторной записи нужно
+выбрать другое имя (например, `results/video2`) во всех командах.
 
-## 1. Сборка и сохранение исходной программы (около 30 с)
+## 0:00–0:50 — скачивание и подготовка
 
-```bash
+Открыть https://github.com/Flay98/CoggerYuDecisionHelper, показать **Code → Download ZIP**,
+скачать и распаковать архив. Открыть терминал в распакованном каталоге.
+Показать `dist`, `examples/input` и краткий README.
+
+```text
 java -version
-./gradlew clean build
-printf '1\n' | ./gradlew run --console=plain
+java -jar dist/decision-helper.jar help
 ```
 
-Показать успешные 208 тестов в `build/reports/tests/test/index.html` и
-оригинальное меню. Режимы Simple/CoggerYu сохранены; новый сценарий изолирован.
+Пояснение: для готовой программы достаточно Java; Gradle, Python и IDE не нужны.
 
-## 2. Анализ противоречивой МПС (около 40 с)
+## 0:50–1:30 — исходные данные и показатели
 
-```bash
-./gradlew runConsistency --args="--input examples/decision/criteria_3x3.csv --method both --seed 42 --min-comparison 0.1111111111111111 --max-comparison 9 --output-dir build/results/consistency"
+Открыть `examples/input/inconsistent_3x3.csv` в текстовом редакторе: три строки, три столбца.
+
+```text
+java -jar dist/decision-helper.jar analyze --input examples/input/inconsistent_3x3.csv --output-dir results/video/analyze
 ```
 
-Объяснить: исходные CI≈0.183721, K≈0.833333. Косинусы ориентированы на CI≤0.1,
-GA — на K<0.3, критерии различаются. Оба метода начинают с исходной матрицы.
-CSV/JSON результатов можно открыть непосредственно из указанного каталога.
+Ожидается CI ≈ **0.183720900491**, K ≈ **0.833333333333**.
+Оба порога нарушены. Критерии остановки различны: CI ≤ 0.1 и K < 0.3.
 
-## 3. Влияние на решение (около 90 с)
+## 1:30–2:15 — исправление двумя методами
 
-```bash
-./gradlew runDecision --args="--matrix examples/decision/criteria_3x3.csv --alternatives examples/decision/alternatives_3x3.csv --directions max,min,max --seed 42 --min-comparison 0.1111111111111111 --max-comparison 9 --output-dir build/results/decision"
+```text
+java -jar dist/decision-helper.jar cosine --input examples/input/inconsistent_3x3.csv --output-dir results/video/cosine
+java -jar dist/decision-helper.jar genetic --input examples/input/inconsistent_3x3.csv --seed 42 --output-dir results/video/genetic
 ```
 
-Показать данные `examples/decision/alternatives_3x3.csv`: скорость/точность MAX,
-стоимость MIN. Строки/столбцы МПС идут в этом же порядке.
+Cosine: одно независимое сравнение, `a13: 1 → 6`, CI ≈ 0, K = 0,
+D ≈ **1.03447281**. GA: K ≈ **0.0719446052082**, CI ≈ **0.000309721058222**,
+3 поколения, 2 изменённых сравнения, D ≈ **0.722019312**.
+Пояснение: уменьшение противоречий достигается изменением исходных оценок;
+точность экспертных суждений не доказывается одним индексом.
 
-- Исходные веса ≈`(0.463816,0.280936,0.255248)`, лидер C.
-- Косинусы исправляют a13 с 1 на 6; веса `(2/3,2/9,1/9)`, лидер A.
-- GA UPPER_ONLY, seed 42: лидер A, 3 поколения.
-- GA BIDIRECTIONAL, тот же seed: лидер C, 1 поколение.
+## 2:15–3:15 — сравнение и проверка файлов
 
-Рейтинг определяется вычисленными баллами, победители не заданы в коде.
-Показать `criterion_weights.csv`, `alternative_scores.csv`,
-`ranking_comparison.csv` и `result.json` в `build/results/decision`.
-У A после косинусов место меняется 3→1: Δr=−2. У BIDIRECTIONAL баллы меняются,
-но места сохраняются. Это нормальное различие между баллом и позицией.
-
-Обязательно пояснить: новые веса — главный **правый** собственный вектор
-полной МПС, затем нормализация столбцов и взвешенная сумма. Это отдельная
-интеграционная процедура, не буквальная реализация оригинального Cogger–Yu.
-Снижение несогласованности не гарантирует объективной правильности выбора.
-
-## 4. Научная и экспериментальная проверка (около 40–60 с)
-
-Воспроизведение в отдельном каталоге, без перезаписи архива этапа 5:
-
-```bash
-mkdir -p build/demo/reproduction
-cp -r experiments/reproduction/inputs experiments/reproduction/reference build/demo/reproduction/
-./gradlew reproduceArticles --args="build/demo/reproduction"
+```text
+java -jar dist/decision-helper.jar compare --input examples/input/inconsistent_3x3.csv --seed 42 --output-dir results/video/compare
+java -jar dist/decision-helper.jar verify --expected examples/expected/inconsistent_3x3 --actual results/video/compare
 ```
 
-Показать `build/demo/reproduction/summary/report.md`: опубликованные эталоны
-отделены от нашей реализации. Таблица 2018 года не воспроизводится буквально
-из-за отсутствия исходной выборки; это явно отражено в документации.
+Открыть `results/video/compare/comparison.csv`, `cosine_corrected.csv`,
+`genetic_corrected.csv`, затем `result.json` (параметры и история).
+Ожидается сообщение «Проверка пройдена». Время и абсолютные пути не сравниваются.
+Каждый метод получил одну исходную МПС — это независимое сравнение.
+`TARGET_REACHED` означает достижение собственной цели метода;
+`MAX_ITERATIONS` или `MAX_GENERATIONS` означали бы лимит без достижения цели.
 
-Открыть уже сохранённые [таблицы/выводы REPORT](../experiments/comparison/summary/report.md)
-и [графики REPORT](../experiments/comparison/figures/REPORT/manifest.json):
-64 входа размерности 3–10, 448 запусков. В защите повторять REPORT не нужно.
+## 3:15–4:00 — опубликованный пример 2026 года
 
-## Дополнительная быстрая проверка экспериментов (по времени)
-
-Java-профиль SMOKE можно запустить изолированно без Python:
-
-```bash
-mkdir -p build/demo/comparison/config
-cp experiments/comparison/config/SMOKE.json build/demo/comparison/config/
-./gradlew runBenchmarkSmoke --args="SMOKE build/demo/comparison"
+```text
+java -jar dist/decision-helper.jar compare --input examples/input/sayadi_4x4.csv --seed 42 --min-comparison 0.1111111111111111 --max-comparison 9 --output-dir results/video/sayadi
+java -jar dist/decision-helper.jar verify --expected examples/expected/sayadi_4x4 --actual results/video/sayadi
 ```
 
-Для проверки графиков используйте окружение по инструкции
-`experiments/comparison/README.md`, затем:
+Исходные CI ≈ **0.0245317176445**, K = **0.55**.
+Cosine: `ALREADY_ACCEPTABLE`, без изменений. GA `UPPER_ONLY`: K ≈ **0.237072680424**,
+5 поколений. Границы шкалы указаны явно, поскольку матрица содержит 8 и 9.
+Исправленная матрица может отличаться от опубликованной из-за стохастичности и уточнений операторов.
 
-```bash
-experiments/comparison/.venv/bin/python experiments/comparison/scripts/plot_results.py --profile SMOKE --root build/demo/comparison
+## 4:00–5:15 — практическое влияние на выбор альтернатив
+
+Показать `criteria_3x3.csv`, `alternatives_3x3.csv`: speed и accuracy максимизируются,
+cost минимизируется.
+
+```text
+java -jar dist/decision-helper.jar decision --matrix examples/input/criteria_3x3.csv --alternatives examples/input/alternatives_3x3.csv --directions max,min,max --seed 42 --output-dir results/video/decision
+java -jar dist/decision-helper.jar verify --expected examples/expected/decision --actual results/video/decision
 ```
 
-Либо `./gradlew benchmarkSmoke` для обычного каталога экспериментов.
-Полный основной профиль требуется только для регенерации промежуточных данных:
+Открыть `criterion_weights.csv` и `ranking_comparison.csv`.
+Исходные веса ≈ **(0.463815853, 0.280936446, 0.255247701)**, рейтинг **C > B > A**.
+После cosine веса **(2/3, 2/9, 1/9)**, рейтинг **A > B > C**.
+GA `UPPER_ONLY`: **A > B > C**; `BIDIRECTIONAL`: **C > B > A**.
+Пояснение: главный правый собственный вектор + нормализация + взвешенная сумма —
+отдельная интеграционная процедура, не исходный алгоритм Cogger–Yu.
 
-```bash
-./gradlew benchmarkReport
-./gradlew verifyComparison
+## 5:15–6:30 — научные материалы и завершение
+
+Открыть сохранённые документы, не запускать тяжёлые эксперименты:
+
+- `experiments/reproduction/summary/report.md` — проверки доступных примеров статей.
+- `experiments/comparison/summary/REPORT/report.md` и график в `figures/REPORT` — 64 общие МПС.
+- `experiments/kurennykh2018/summary/REPORT/report.md` — 8000 МПС, цель CI достигнута
+  для **7074/8000**, из **7644** требовавших коррекции успешно исправлены **6718**,
+  неудачных коррекций **926**. Часть закономерностей подтверждена, точное воспроизведение не достигнуто.
+
+При наличии времени выполнить короткую проверку публикаций:
+
+```text
+java -jar dist/decision-helper.jar reproduce --output-dir results/video/reproduce
 ```
 
-После свежего клонирования `outputs/REPORT` может отсутствовать, поскольку
-промежуточные результаты исключены из Git. В таком случае не запускайте
-`verifyComparison` до `benchmarkReport`. Отсутствующий архив выходов не означает
-ошибку математического алгоритма. Ни REPORT, ни графики не входят в обычный build.
+Ожидается 10/10 достижений K < 0.3 для каждого режима GA и три отдельных контрольных
+примера cosine. Они запускаются в новом каталоге, не изменяя сохранённые материалы.
+Для показа исходного интерфейса: `java -jar dist/decision-helper.jar original`, затем выбрать `1` (выход).
+
+Рекомендуемый финальный комментарий: программа включает автономный запуск,
+проверяемые числовые примеры и сохранённые исследовательские результаты;
+снижение несогласованности может менять рейтинг, но не заменяет содержательную оценку эксперта.

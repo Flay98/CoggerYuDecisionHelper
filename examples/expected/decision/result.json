@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "indexBase": 0,
+  "procedure": "PERRON_RIGHT_EIGENVECTOR_COLUMN_NORMALIZATION_WEIGHTED_SUM",
+  "criterionOrder": "Positional: matrix row/column j equals alternatives header criterion j; no reordering",
+  "tieRule": "Exact equal double scores keep original alternatives CSV order; ordinal ranks start at 1",
+  "matrixFile": "/home/yan-kovalenko/IdeaProjects/lab_1_5/examples/input/criteria_3x3.csv",
+  "alternativesFile": "/home/yan-kovalenko/IdeaProjects/lab_1_5/examples/input/alternatives_3x3.csv",
+  "matrixFileSha256": "0afbf4dedf64223fa6f4ceffb799c22703a97ec3f6651ae0f3a55ac39970c269",
+  "alternativesFileSha256": "3f24d7b5a6e1d48be746fb473184d3a3142ed6968dde342e3a5dd7034e47c81e",
+  "criteria": [
+    "speed",
+    "cost",
+    "accuracy"
+  ],
+  "alternatives": [
+    "A",
+    "B",
+    "C"
+  ],
+  "directions": [
+    "MAX",
+    "MIN",
+    "MAX"
+  ],
+  "alternativeValues": [
+    [
+      90.0,
+      120.0,
+      0.82
+    ],
+    [
+      70.0,
+      75.0,
+      0.9
+    ],
+    [
+      60.0,
+      60.0,
+      0.95
+    ]
+  ],
+  "normalizedAlternatives": [
+    [
+      0.40909090909090906,
+      0.2173913043478261,
+      0.30711610486891383
+    ],
+    [
+      0.3181818181818182,
+      0.3478260869565218,
+      0.33707865168539325
+    ],
+    [
+      0.2727272727272727,
+      0.4347826086956522,
+      0.35580524344569286
+    ]
+  ],
+  "matrix": [
+    [
+      1.0,
+      3.0,
+      1.0
+    ],
+    [
+      0.3333333333333333,
+      1.0,
+      2.0
+    ],
+    [
+      1.0,
+      0.5,
+      1.0
+    ]
+  ],
+  "scenarios": [
+    {
+      "id": "ORIGINAL",
+      "status": "NOT_APPLIED",
+      "changedComparisons": 0,
+      "matrixCsv": "original_matrix.csv",
+      "matrix": [
+        [
+          1.0,
+          3.0,
+          1.0
+        ],
+        [
+          0.3333333333333333,
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          0.5,
+          1.0
+        ]
+      ],
+      "ci": 0.18372090049062084,
+      "k": 0.8333333333333333,
+      "weights": [
+        0.46381585322976754,
+        0.2809364460619837,
+        0.25524770070824887
+      ],
+      "weightChanges": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "weightComputation": {
+        "eigenvalue": 3.367441800980957,
+        "iterations": 26,
+        "maxRelativeResidual": 2.6223467841649636E-13,
+        "tolerance": 1.0E-12,
+        "maxIterations": 10000,
+        "method": "LOG_DOMAIN_POWER_ITERATION_RIGHT_PERRON_VECTOR"
+      },
+      "normalizedAlternativesRef": "#/normalizedAlternatives",
+      "scores": [
+        0.32920666911506224,
+        0.3313333469999438,
+        0.339459983884994
+      ],
+      "scoreChanges": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ranksByAlternative": [
+        3,
+        2,
+        1
+      ],
+      "positionChanges": [
+        0,
+        0,
+        0
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "alternativeIndex": 2,
+          "alternative": "C",
+          "score": 0.339459983884994
+        },
+        {
+          "rank": 2,
+          "alternativeIndex": 1,
+          "alternative": "B",
+          "score": 0.3313333469999438
+        },
+        {
+          "rank": 3,
+          "alternativeIndex": 0,
+          "alternative": "A",
+          "score": 0.32920666911506224
+        }
+      ],
+      "winner": "C",
+      "correction": null
+    },
+    {
+      "id": "COSINE",
+      "status": "TARGET_REACHED",
+      "changedComparisons": 1,
+      "matrixCsv": "cosine_corrected.csv",
+      "matrix": [
+        [
+          1.0,
+          3.0,
+          6.0
+        ],
+        [
+          0.3333333333333333,
+          1.0,
+          2.0
+        ],
+        [
+          0.16666666666666666,
+          0.5,
+          1.0
+        ]
+      ],
+      "ci": 4.440892098500626E-16,
+      "k": 0.0,
+      "weights": [
+        0.6666666666666666,
+        0.2222222222222222,
+        0.11111111111111115
+      ],
+      "weightChanges": [
+        0.2028508134368991,
+        -0.05871422383976149,
+        -0.1441365895971377
+      ],
+      "weightComputation": {
+        "eigenvalue": 2.9999999999999996,
+        "iterations": 2,
+        "maxRelativeResidual": 2.220446049250313E-16,
+        "tolerance": 1.0E-12,
+        "maxIterations": 10000,
+        "method": "LOG_DOMAIN_POWER_ITERATION_RIGHT_PERRON_VECTOR"
+      },
+      "normalizedAlternativesRef": "#/normalizedAlternatives",
+      "scores": [
+        0.3551604631233356,
+        0.32686908163214956,
+        0.31797045524451484
+      ],
+      "scoreChanges": [
+        0.025953794008273356,
+        -0.004464265367794262,
+        -0.02148952864047915
+      ],
+      "ranksByAlternative": [
+        1,
+        2,
+        3
+      ],
+      "positionChanges": [
+        -2,
+        0,
+        2
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "alternativeIndex": 0,
+          "alternative": "A",
+          "score": 0.3551604631233356
+        },
+        {
+          "rank": 2,
+          "alternativeIndex": 1,
+          "alternative": "B",
+          "score": 0.32686908163214956
+        },
+        {
+          "rank": 3,
+          "alternativeIndex": 2,
+          "alternative": "C",
+          "score": 0.31797045524451484
+        }
+      ],
+      "winner": "A",
+      "correction": {
+        "algorithm": "Kurennykh et al. (2018)",
+        "status": "TARGET_REACHED",
+        "detail": "Corrected CI is at or below the target",
+        "initialMetrics": {
+          "ci": 0.18372090049062084,
+          "k": 0.8333333333333333
+        },
+        "finalMetrics": {
+          "ci": 4.440892098500626E-16,
+          "k": 0.0
+        },
+        "parameters": {
+          "targetCi": 0.1,
+          "maxIterations": 100,
+          "minimumCiDecrease": 1.0E-12,
+          "minimumSupportCosine": 0.0,
+          "minimumComparison": 4.9E-324,
+          "maximumComparison": 1.7976931348623157E308
+        },
+        "iterations": 1,
+        "changedComparisons": 1,
+        "elapsedMillis": 2.863712,
+        "historyFile": "corrections/cosine/result.json#/results/cosine/history"
+      }
+    },
+    {
+      "id": "GA_UPPER_ONLY",
+      "status": "TARGET_REACHED",
+      "changedComparisons": 2,
+      "matrixCsv": "genetic_upper_corrected.csv",
+      "matrix": [
+        [
+          1.0,
+          3.0,
+          1.9093020719856166
+        ],
+        [
+          0.3333333333333333,
+          1.0,
+          0.6857715903240748
+        ],
+        [
+          0.5237515920987977,
+          1.458211471734241,
+          1.0
+        ]
+      ],
+      "ci": 3.0972105822169027E-4,
+      "k": 0.0719446052082061,
+      "weights": [
+        0.53977878925406,
+        0.18446044849569196,
+        0.27576076225024804
+      ],
+      "weightChanges": [
+        0.07596293602429244,
+        -0.09647599756629174,
+        0.020513061541999167
+      ],
+      "weightComputation": {
+        "eigenvalue": 3.0006194421163914,
+        "iterations": 8,
+        "maxRelativeResidual": 5.495603971894676E-14,
+        "tolerance": 1.0E-12,
+        "maxIterations": 10000,
+        "method": "LOG_DOMAIN_POWER_ITERATION_RIGHT_PERRON_VECTOR"
+      },
+      "normalizedAlternativesRef": "#/normalizedAlternatives",
+      "scores": [
+        0.3456092642809759,
+        0.3288610185063887,
+        0.32552971721263535
+      ],
+      "scoreChanges": [
+        0.016402595165913636,
+        -0.0024723284935551093,
+        -0.013930266672358638
+      ],
+      "ranksByAlternative": [
+        1,
+        2,
+        3
+      ],
+      "positionChanges": [
+        -2,
+        0,
+        2
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "alternativeIndex": 0,
+          "alternative": "A",
+          "score": 0.3456092642809759
+        },
+        {
+          "rank": 2,
+          "alternativeIndex": 1,
+          "alternative": "B",
+          "score": 0.3288610185063887
+        },
+        {
+          "rank": 3,
+          "alternativeIndex": 2,
+          "alternative": "C",
+          "score": 0.32552971721263535
+        }
+      ],
+      "winner": "A",
+      "correction": {
+        "algorithm": "Sayadi-Janicki (2026), Algorithm 1",
+        "status": "TARGET_REACHED",
+        "detail": "Best K is strictly below the target",
+        "initialMetrics": {
+          "ci": 0.18372090049062084,
+          "k": 0.8333333333333333
+        },
+        "finalMetrics": {
+          "ci": 3.0972105822169027E-4,
+          "k": 0.0719446052082061
+        },
+        "parameters": {
+          "populationSize": 1000,
+          "maxGenerations": 100,
+          "targetK": 0.3,
+          "minimumComparison": 0.14285714285714285,
+          "maximumComparison": 7.0,
+          "seed": 42,
+          "maxMutationAttempts": 64,
+          "mutationMode": "UPPER_ONLY"
+        },
+        "seed": 42,
+        "generations": 3,
+        "evaluatedIndividuals": 3700,
+        "changedComparisons": 2,
+        "elapsedMillis": 19.05156,
+        "historyFile": "corrections/ga_upper_only/result.json#/results/genetic/history"
+      }
+    },
+    {
+      "id": "GA_BIDIRECTIONAL",
+      "status": "TARGET_REACHED",
+      "changedComparisons": 2,
+      "matrixCsv": "genetic_bidirectional_corrected.csv",
+      "matrix": [
+        [
+          1.0,
+          1.4516085053655394,
+          1.0
+        ],
+        [
+          0.6888909759785289,
+          1.0,
+          0.5884446389965006
+        ],
+        [
+          1.0,
+          1.6993952085371058,
+          1.0
+        ]
+      ],
+      "ci": 0.0013801959484649462,
+      "k": 0.1458087570959254,
+      "weights": [
+        0.36933444104343227,
+        0.24141004793630766,
+        0.3892555110202601
+      ],
+      "weightChanges": [
+        -0.09448141218633527,
+        -0.03952639812567604,
+        0.13400781031201126
+      ],
+      "weightComputation": {
+        "eigenvalue": 3.0027603918967603,
+        "iterations": 9,
+        "maxRelativeResidual": 1.7297274723661436E-13,
+        "tolerance": 1.0E-12,
+        "maxIterations": 10000,
+        "method": "LOG_DOMAIN_POWER_ITERATION_RIGHT_PERRON_VECTOR"
+      },
+      "normalizedAlternativesRef": "#/normalizedAlternatives",
+      "scores": [
+        0.3231184437918865,
+        0.33269393910985506,
+        0.3441876170982585
+      ],
+      "scoreChanges": [
+        -0.006088225323175767,
+        0.0013605921099112406,
+        0.004727633213264526
+      ],
+      "ranksByAlternative": [
+        3,
+        2,
+        1
+      ],
+      "positionChanges": [
+        0,
+        0,
+        0
+      ],
+      "ranking": [
+        {
+          "rank": 1,
+          "alternativeIndex": 2,
+          "alternative": "C",
+          "score": 0.3441876170982585
+        },
+        {
+          "rank": 2,
+          "alternativeIndex": 1,
+          "alternative": "B",
+          "score": 0.33269393910985506
+        },
+        {
+          "rank": 3,
+          "alternativeIndex": 0,
+          "alternative": "A",
+          "score": 0.3231184437918865
+        }
+      ],
+      "winner": "C",
+      "correction": {
+        "algorithm": "Sayadi-Janicki (2026), Algorithm 1",
+        "status": "TARGET_REACHED",
+        "detail": "Best K is strictly below the target",
+        "initialMetrics": {
+          "ci": 0.18372090049062084,
+          "k": 0.8333333333333333
+        },
+        "finalMetrics": {
+          "ci": 0.0013801959484649462,
+          "k": 0.1458087570959254
+        },
+        "parameters": {
+          "populationSize": 1000,
+          "maxGenerations": 100,
+          "targetK": 0.3,
+          "minimumComparison": 0.14285714285714285,
+          "maximumComparison": 7.0,
+          "seed": 42,
+          "maxMutationAttempts": 64,
+          "mutationMode": "BIDIRECTIONAL"
+        },
+        "seed": 42,
+        "generations": 1,
+        "evaluatedIndividuals": 1900,
+        "changedComparisons": 2,
+        "elapsedMillis": 7.638105,
+        "historyFile": "corrections/ga_bidirectional/result.json#/results/genetic/history"
+      }
+    }
+  ]
+}

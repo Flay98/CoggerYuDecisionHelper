@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     application
 }
@@ -144,4 +146,41 @@ tasks.register<Exec>("plotKurennykh2018") {
     description = "Plot saved Kurennykh results without running the correction algorithm"
     val python = file("experiments/comparison/.venv/bin/python")
     commandLine(if (python.exists()) python.absolutePath else "python3", "experiments/kurennykh2018/scripts/plot_results.py")
+}
+
+// Offline distribution: only main classes and runtime dependencies; no test jars/plugins.
+val fatJar = tasks.register<Jar>("fatJar") {
+    group = "distribution"
+    description = "Build the standalone Java 17 demonstration program in dist/"
+    dependsOn(tasks.classes)
+    archiveFileName = "decision-helper.jar"
+    destinationDirectory = layout.projectDirectory.dir("dist")
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes("Main-Class" to "MCD.demo.DemoCli", "Multi-Release" to "true")
+    }
+    from(sourceSets.main.get().output)
+    from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) }) {
+        exclude("META-INF/MANIFEST.MF", "META-INF/*.SF", "META-INF/*.RSA", "META-INF/*.DSA", "module-info.class", "META-INF/versions/**/module-info.class")
+    }
+    from("LICENSE") { into("META-INF/licenses/project") }
+    from("lib/gson-LICENSE.txt") { into("META-INF/licenses/gson") }
+    from("docs/licenses/JAMA.txt") { into("META-INF/licenses/jama") }
+    from("experiments/reproduction") {
+        include("inputs/**", "reference/**")
+        into("demo-reproduction")
+    }
+}
+tasks.register("prepareDist") {
+    group = "distribution"
+    description = "Build the fat JAR and record its SHA-256"
+    dependsOn(fatJar)
+    // Always calculate the checksum, including when the JAR is up to date.
+    doLast {
+        val jarFile = fatJar.get().archiveFile.get().asFile
+        val digest = MessageDigest.getInstance("SHA-256").digest(jarFile.readBytes())
+        file("dist/SHA256SUMS").writeText(digest.joinToString("") { "%02x".format(it) } + "  decision-helper.jar\n", Charsets.UTF_8)
+    }
 }
