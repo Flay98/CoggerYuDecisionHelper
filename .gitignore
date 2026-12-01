@@ -42,3 +42,9 @@ __pycache__/
 /experiments/comparison/inputs/PILOT/
 /experiments/comparison/inputs/SMOKE/
 # dist/*.jar and examples/expected are intentionally versioned.
+
+# Preliminary experiment summaries (regenerated locally)
+/experiments/comparison/summary/SMOKE/
+/experiments/comparison/summary/PILOT/*
+!/experiments/comparison/summary/PILOT/resource_estimate.json
+/experiments/kurennykh2018/summary/SMOKE/
