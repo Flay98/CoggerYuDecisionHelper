@@ -1,5 +1,9 @@
 # Собственное сравнительное исследование МПС
 
+Предварительные выгрузки SMOKE/PILOT доступны в [сохранённом снимке репозитория](https://github.com/Flay98/CoggerYuDecisionHelper/tree/dc2826b0fe3daf2b1709221f5234bded9ef1a19d). В рабочей ветке оставлены конфигурации, оценка ресурсов и итоговые результаты REPORT. Предварительные выгрузки можно получить заново штатными задачами Gradle; они не входят в Git.
+
+Исторические перечни артефактов: [files.md](https://github.com/Flay98/CoggerYuDecisionHelper/blob/dc2826b0fe3daf2b1709221f5234bded9ef1a19d/experiments/comparison/summary/files.md), [artifacts.csv](https://github.com/Flay98/CoggerYuDecisionHelper/blob/dc2826b0fe3daf2b1709221f5234bded9ef1a19d/experiments/comparison/summary/artifacts.csv). Они относятся к состоянию на момент эксперимента, а не к текущему дереву Git.
+
 Этап 6 сравнивает косинусную коррекцию и GA `UPPER_ONLY`/`BIDIRECTIONAL` на
 **одних и тех же входных матрицах**, независимо. Это собственная выборка,
 не авторские данные. Алгоритмы и математическое ядро на этом этапе не изменены.
