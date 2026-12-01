@@ -7,15 +7,18 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
-/** Reproducible inputs only; this class never calls a correction algorithm or rejects by CI/K. */
+/**
+ * Reproducible inputs only; this class never calls a correction algorithm or rejects by CI/K.
+ */
 public final class MatrixGenerator {
     public static final String VERSION = "matrix-generator-v1";
-    private static final double[] SCALE = {1.0/9, 1.0/8, 1.0/7, 1.0/6, 1.0/5, 0.25, 1.0/3, 0.5,
+    private static final double[] SCALE = {1.0 / 9, 1.0 / 8, 1.0 / 7, 1.0 / 6, 1.0 / 5, 0.25, 1.0 / 3, 0.5,
             1, 2, 3, 4, 5, 6, 7, 8, 9};
 
-    public enum Type { DISCRETE_EXPERT, PERTURBED_CONSISTENT }
+    public enum Type {DISCRETE_EXPERT, PERTURBED_CONSISTENT}
 
-    public record Parameters(double perturbationFraction, double weightRatioBound, double noiseLogBound, int proposalAttempts) {
+    public record Parameters(double perturbationFraction, double weightRatioBound, double noiseLogBound,
+                             int proposalAttempts) {
         public Parameters {
             if (!Double.isFinite(perturbationFraction) || perturbationFraction <= 0 || perturbationFraction > 1
                     || !Double.isFinite(weightRatioBound) || weightRatioBound < 1
@@ -28,7 +31,8 @@ public final class MatrixGenerator {
     public record Perturbation(int i, int j, double epsilon, double before, double after, int attempts) {
     }
 
-    public record Generated(PairwiseComparisonMatrix matrix, List<Double> latentWeights, List<Perturbation> perturbations) {
+    public record Generated(PairwiseComparisonMatrix matrix, List<Double> latentWeights,
+                            List<Perturbation> perturbations) {
         public Generated {
             latentWeights = List.copyOf(latentWeights);
             perturbations = List.copyOf(perturbations);
@@ -39,7 +43,9 @@ public final class MatrixGenerator {
         return String.format(Locale.ROOT, "%s_n%02d_m%03d", type == Type.DISCRETE_EXPERT ? "A" : "B", size, sample);
     }
 
-    /** SplitMix64 finalizer applied to disjoint tuple bit fields; no shared mutable RNG. */
+    /**
+     * SplitMix64 finalizer applied to disjoint tuple bit fields; no shared mutable RNG.
+     */
     public static long seed(long master, Type type, int size, int sample) {
         if (size < 2 || sample < 0 || sample >= 65536) {
             throw new IllegalArgumentException("Invalid generation case");
@@ -73,7 +79,7 @@ public final class MatrixGenerator {
                 }
                 data[i][j] = value;
                 data[j][i] = 1 / value;
-                pairs.add(new int[] {i, j});
+                pairs.add(new int[]{i, j});
             }
         }
         if (type == Type.PERTURBED_CONSISTENT) {

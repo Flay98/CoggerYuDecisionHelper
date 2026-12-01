@@ -7,7 +7,7 @@
 
 Основа — [CoggerYuDecisionHelper Артёма Лазаренко](https://github.com/Th3Spac3/CoggerYuDecisionHelper),
 научный руководитель — В. А. Пархоменко. Исходная программа Cogger–Yu сохранена.
-Лицензия проекта — [GPL-3.0](LICENSE). Подробности разработки: [TECHNICAL](docs/TECHNICAL.md).
+Лицензия проекта — [GPL-3.0](LICENSE).
 
 ## Системные требования
 
@@ -151,8 +151,8 @@ java -jar dist/decision-helper.jar verify --expected examples/expected/decision 
 GA `UPPER_ONLY` выбирает A, `BIDIRECTIONAL` — C для заданного seed.
 Изменение рейтинга не является универсальным следствием повышения согласованности.
 Используется главный **правый собственный вектор**, нормализация столбцов и взвешенная сумма;
-это отдельная интеграционная процедура, отличающаяся от исходного Cogger–Yu.
-Формулы и схема: [DECISION](docs/DECISION.md). Экспорт включает `criterion_weights.csv`,
+это отдельная интеграционная процедура, отличающаяся от исходного Cogger–Yu. 
+Экспорт включает `criterion_weights.csv`,
 `alternative_scores.csv`, `ranking_comparison.csv`, матрицы и подробные истории в `corrections/`.
 
 ## Сопоставление с исходным Cogger–Yu
@@ -176,7 +176,6 @@ java -jar dist/decision-helper.jar verify --expected examples/decision/cogger_yu
 Cogger–Yu использует n−1 соседних сравнений; корректоры — n(n−1)/2 сравнений полной МПС.
 Историческая рекурсия верхнего треугольника при n≥4 может оставлять противоречия:
 при соседних 2,2,2 она даёт a14=16, а не транзитивное 8. Формула сохранена буквально.
-[Полный эксперимент на трёх примерах, формулы, таблицы и ограничения](docs/COGGER_YU_COMPARISON.md).
 
 ## Самостоятельная сборка
 
@@ -209,14 +208,13 @@ Windows (PowerShell):
 Старые Gradle CLI/задачи сохранены. Для свежего клона сначала `./gradlew benchmarkReport`,
 затем `./gradlew verifyComparison`: промежуточные outputs не хранятся в Git.
 Тяжёлые эксперименты и Python-графики не нужны для демонстрации JAR и не входят в обычные тесты.
-Сценарий видео на 5–7 минут: [DEMO](docs/DEMO.md).
 
 ## Структура проекта
 
 `dist/` — готовый JAR и хеш; `examples/input/` — входы; `examples/expected/` — эталоны;
 `results/` — пользовательские запуски (игнорируется Git); `src/`, `test/` — Java и JUnit;
 `lib/`, `gradle/` — зависимости и Wrapper; `docs/` — инструкции и технические сведения;
-`experiments/` — научные материалы. Историческая книга сохранена в [docs/history](docs/history/README.md).
+`experiments/` — научные материалы.
 
 ## Ограничения
 

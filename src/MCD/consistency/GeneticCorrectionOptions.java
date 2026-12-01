@@ -1,12 +1,16 @@
 package MCD.consistency;
 
-/** Algorithm 1 settings; selection/elitism/crossover fractions are fixed by the paper. */
+/**
+ * Algorithm 1 settings; selection/elitism/crossover fractions are fixed by the paper.
+ */
 public record GeneticCorrectionOptions(
         int populationSize, int maxGenerations, double targetK,
         double minimumComparison, double maximumComparison,
         long seed, int maxMutationAttempts, GeneticMutationMode mutationMode) {
 
-    /** Source-compatible configuration of the original upper-only operator. */
+    /**
+     * Source-compatible configuration of the original upper-only operator.
+     */
     public GeneticCorrectionOptions(int populationSize, int maxGenerations, double targetK,
                                     double minimumComparison, double maximumComparison,
                                     long seed, int maxMutationAttempts) {
@@ -40,17 +44,23 @@ public record GeneticCorrectionOptions(
         return new GeneticCorrectionOptions(1000, 100, 0.3, 1.0 / 7, 7, seed, 64);
     }
 
-    /** Round selection down for odd P. At least one parent is available for P >= 2. */
+    /**
+     * Round selection down for odd P. At least one parent is available for P >= 2.
+     */
     public int selectedCount() {
         return populationSize / 2;
     }
 
-    /** 20% of the selected half, rounded down, with one elite guaranteed at small P. */
+    /**
+     * 20% of the selected half, rounded down, with one elite guaranteed at small P.
+     */
     public int eliteCount() {
         return Math.max(1, selectedCount() / 5);
     }
 
-    /** Fill the complement exactly; at P = 1000 this is 90% of the population. */
+    /**
+     * Fill the complement exactly; at P = 1000 this is 90% of the population.
+     */
     public int offspringCount() {
         return populationSize - eliteCount();
     }

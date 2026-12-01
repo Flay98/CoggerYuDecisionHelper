@@ -2,19 +2,26 @@ package MCD.consistency.experiments;
 
 import MCD.consistency.PairwiseComparisonMatrix;
 
-/** Post-hoc diagnostics only; these quantities never enter fitness or correction rules. */
+/**
+ * Post-hoc diagnostics only; these quantities never enter fitness or correction rules.
+ */
 public final class ResearchMetrics {
     public static final double CI_TARGET = 0.1;
     public static final double K_TARGET = 0.3;
     public static final double RELATIVE_ZERO_TOLERANCE = 1e-12;
 
-    public enum InitialCategory { BOTH_ACCEPTABLE, CI_ONLY_VIOLATION, K_ONLY_VIOLATION, BOTH_VIOLATED }
+    public enum InitialCategory {BOTH_ACCEPTABLE, CI_ONLY_VIOLATION, K_ONLY_VIOLATION, BOTH_VIOLATED}
 
     private ResearchMetrics() {
     }
 
-    public static boolean acceptableCi(double ci) { return ci <= CI_TARGET; }
-    public static boolean acceptableK(double k) { return k < K_TARGET; }
+    public static boolean acceptableCi(double ci) {
+        return ci <= CI_TARGET;
+    }
+
+    public static boolean acceptableK(double k) {
+        return k < K_TARGET;
+    }
 
     public static InitialCategory category(double ci, double k) {
         if (acceptableCi(ci)) {
@@ -23,7 +30,9 @@ public final class ResearchMetrics {
         return acceptableK(k) ? InitialCategory.CI_ONLY_VIOLATION : InitialCategory.BOTH_VIOLATED;
     }
 
-    /** Null is exported as JSON null / CSV NA, never as division by zero. */
+    /**
+     * Null is exported as JSON null / CSV NA, never as division by zero.
+     */
     public static Double relativeChange(double before, double after) {
         return before <= RELATIVE_ZERO_TOLERANCE ? null : (before - after) / before;
     }

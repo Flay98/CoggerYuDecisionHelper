@@ -4,7 +4,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Stable environment description; transient free-memory samples are deliberately excluded. */
+/**
+ * Stable environment description; transient free-memory samples are deliberately excluded.
+ */
 public record BenchmarkEnvironment(String javaVersion, String javaVendor, String vmName, String osName,
                                    String osVersion, String osArch, int availableProcessors, long maxHeapBytes,
                                    String cpuModel, String physicalMemory) {

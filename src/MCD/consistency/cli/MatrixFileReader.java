@@ -5,7 +5,9 @@ import java.nio.file.Path;
 import java.nio.file.Files;
 import java.util.Locale;
 
-/** Dispatch by extension; both readers delegate mathematical validation to the core. */
+/**
+ * Dispatch by extension; both readers delegate mathematical validation to the core.
+ */
 public final class MatrixFileReader {
     public MatrixInput read(Path path) throws IOException {
         if (Files.isDirectory(path)) {

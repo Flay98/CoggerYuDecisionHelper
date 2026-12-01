@@ -6,11 +6,15 @@ import java.util.Random;
 
 import static MCD.consistency.GeneticCorrectionResult.Status;
 
-/** Sayadi-Janicki (2026), section 4.1, Algorithm 1. Minimizes K only. */
+/**
+ * Sayadi-Janicki (2026), section 4.1, Algorithm 1. Minimizes K only.
+ */
 public final class GeneticConsistencyCorrector {
     private final GeneticCorrectionOptions options;
 
-    /** Deterministic default seed 0, not a seed based on time or global randomness. */
+    /**
+     * Deterministic default seed 0, not a seed based on time or global randomness.
+     */
     public GeneticConsistencyCorrector() {
         this(GeneticCorrectionOptions.defaults(0));
     }

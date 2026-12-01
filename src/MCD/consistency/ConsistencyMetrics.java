@@ -5,7 +5,9 @@ import Jama.Matrix;
 
 import java.util.Optional;
 
-/** Numerical indices for quantitative multiplicative pairwise comparison matrices. */
+/**
+ * Numerical indices for quantitative multiplicative pairwise comparison matrices.
+ */
 public final class ConsistencyMetrics {
     private static final double EIGENVALUE_TOLERANCE = 1e-10;
 
@@ -16,7 +18,7 @@ public final class ConsistencyMetrics {
      * Returns the positive Perron eigenvalue, not row sums from Ranker.EigenValues.
      * A positive matrix has a real, positive eigenvalue with greatest real part.
      * JAMA uses a nonsymmetric Hessenberg/real Schur decomposition in this case.
-     *
+     * <p>
      * Diagonal similarity B = D^-1 A D with log(D_ii) = mean_j(log(a_ij))
      * initially reduces differences in scale while preserving eigenvalues.
      * Further diagonal balancing equalizes maximum off-diagonal entries in each

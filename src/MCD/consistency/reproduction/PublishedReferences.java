@@ -13,7 +13,9 @@ import java.util.Map;
 
 import static MCD.consistency.reproduction.ReproductionFiles.require;
 
-/** Read-only transcriptions pinned independently of generated outputs. */
+/**
+ * Read-only transcriptions pinned independently of generated outputs.
+ */
 public final class PublishedReferences {
     private static final Map<String, String> HASHES = Map.of(
             ReproductionPlan.PUBLISHED_INPUT, "2a93af5acb9bc1971c87215ba84b88d8d04d2b2ca8b49e53dabb31b72f62e007",
@@ -103,6 +105,7 @@ public final class PublishedReferences {
 
     public record MatrixCheck(String id, double reportedK, double coreK, double independentDecimalK,
                               double computedCi, boolean ciReportedInArticle, double errorFromReportedK,
-                              double validationTolerance, int changedComparisonsFromMatrices, Integer reportedGenerations) {
+                              double validationTolerance, int changedComparisonsFromMatrices,
+                              Integer reportedGenerations) {
     }
 }

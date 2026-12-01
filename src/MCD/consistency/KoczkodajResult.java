@@ -17,7 +17,9 @@ public record KoczkodajResult(double value, Optional<Triad> worstTriad) {
         }
     }
 
-    /** Object indices are zero-based: (0, 1, 2) denotes objects 1, 2 and 3. */
+    /**
+     * Object indices are zero-based: (0, 1, 2) denotes objects 1, 2 and 3.
+     */
     public record Triad(int i, int j, int k, double localInconsistency) {
         public Triad {
             if (i < 0 || i >= j || j >= k || !Double.isFinite(localInconsistency)

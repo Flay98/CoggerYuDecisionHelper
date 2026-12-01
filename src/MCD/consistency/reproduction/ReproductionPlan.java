@@ -5,7 +5,9 @@ import MCD.consistency.GeneticMutationMode;
 
 import java.util.List;
 
-/** Fixed before observing results. This is a 20-run verification, not a seed search. */
+/**
+ * Fixed before observing results. This is a 20-run verification, not a seed search.
+ */
 public final class ReproductionPlan {
     public static final List<Long> SEEDS = List.of(0L, 1L, 2L, 3L, 4L, 5L, 10L, 42L, 100L, 2026L);
     public static final String PUBLISHED_INPUT = "inputs/published/sayadi_4x4.csv";

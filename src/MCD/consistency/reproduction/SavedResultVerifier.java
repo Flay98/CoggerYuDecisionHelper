@@ -11,7 +11,9 @@ import java.nio.file.Path;
 
 import static MCD.consistency.reproduction.ReproductionFiles.require;
 
-/** Reopens exported data; never assumes that successful writing proves numerical correctness. */
+/**
+ * Reopens exported data; never assumes that successful writing proves numerical correctness.
+ */
 public final class SavedResultVerifier {
     private SavedResultVerifier() {
     }

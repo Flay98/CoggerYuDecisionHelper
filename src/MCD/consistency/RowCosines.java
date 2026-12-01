@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Row geometry used by Kurennykh et al. (2018), formula (9), derived from (7)-(8). */
+/**
+ * Row geometry used by Kurennykh et al. (2018), formula (9), derived from (7)-(8).
+ */
 public final class RowCosines {
     private RowCosines() {
     }
@@ -56,7 +58,9 @@ public final class RowCosines {
         return result;
     }
 
-    /** Independent pairs i < k, ascending cosine, then ascending i and k. */
+    /**
+     * Independent pairs i < k, ascending cosine, then ascending i and k.
+     */
     public static List<Comparison> rankComparisons(PairwiseComparisonMatrix matrix) {
         return rank(compute(matrix));
     }
@@ -73,7 +77,9 @@ public final class RowCosines {
         return List.copyOf(result);
     }
 
-    /** Zero-based indices of an independent comparison and its row cosine. */
+    /**
+     * Zero-based indices of an independent comparison and its row cosine.
+     */
     public record Comparison(int i, int k, double cosine) {
     }
 }

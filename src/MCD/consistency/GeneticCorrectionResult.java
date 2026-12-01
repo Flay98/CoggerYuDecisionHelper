@@ -2,7 +2,9 @@ package MCD.consistency;
 
 import java.util.List;
 
-/** Immutable quantitative GA outcome, including generation zero (initial population). */
+/**
+ * Immutable quantitative GA outcome, including generation zero (initial population).
+ */
 public record GeneticCorrectionResult(
         PairwiseComparisonMatrix original, PairwiseComparisonMatrix best,
         double initialK, double finalK, double initialCi, double finalCi,
@@ -17,7 +19,9 @@ public record GeneticCorrectionResult(
         return options.seed();
     }
 
-    /** Final independent upper-triangle differences; reciprocal entries are not counted twice. */
+    /**
+     * Final independent upper-triangle differences; reciprocal entries are not counted twice.
+     */
     public int changedComparisons() {
         int count = 0;
         for (int i = 0; i < original.size(); i++) {

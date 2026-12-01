@@ -19,7 +19,9 @@ import java.util.Map;
 import static MCD.consistency.reproduction.ReproductionFiles.require;
 import static MCD.consistency.reproduction.ReproductionSummary.*;
 
-/** Bounded article verification: one published GA input, two modes, ten seeds, three own cosine inputs. */
+/**
+ * Bounded article verification: one published GA input, two modes, ten seeds, three own cosine inputs.
+ */
 public final class ArticleReproduction {
     public static void main(String[] args) throws IOException {
         if (args.length > 1) {
@@ -116,7 +118,9 @@ public final class ArticleReproduction {
                 System.getProperty("java.version"), System.getProperty("os.name"), System.getProperty("os.arch")));
     }
 
-    /** No writes through symlinks or hard links into either protected data tree. */
+    /**
+     * No writes through symlinks or hard links into either protected data tree.
+     */
     private static void protectReferences(Path root) throws IOException {
         List<Path> protectedFiles = new ArrayList<>();
         for (String name : List.of("inputs", "reference")) {
@@ -146,16 +150,20 @@ public final class ArticleReproduction {
         return root.relativize(path).toString().replace('\\', '/');
     }
 
-    public record Report(List<GeneticRunRow> geneticRuns, List<CosineRunRow> ownCosineRuns, List<ModeSummary> summaries) {
+    public record Report(List<GeneticRunRow> geneticRuns, List<CosineRunRow> ownCosineRuns,
+                         List<ModeSummary> summaries) {
     }
 
     private record ExperimentMetadata(int schemaVersion, String experimentId, String origin,
-                                       String inputFile, String inputSha256, String resultFile) {
+                                      String inputFile, String inputSha256, String resultFile) {
     }
 
-    private record Manifest(int schemaVersion, String planVersion, List<Long> seeds, List<GeneticMutationMode> mutationModes,
-                             int populationSize, int maxGenerations, double targetK, double minimumComparison, double maximumComparison,
-                             int maxMutationAttempts, Map<String, String> protectedDataSha256, List<String> geneticExperimentIds,
-                             List<String> ownExperimentIds, String javaVersion, String osName, String osArch) {
+    private record Manifest(int schemaVersion, String planVersion, List<Long> seeds,
+                            List<GeneticMutationMode> mutationModes,
+                            int populationSize, int maxGenerations, double targetK, double minimumComparison,
+                            double maximumComparison,
+                            int maxMutationAttempts, Map<String, String> protectedDataSha256,
+                            List<String> geneticExperimentIds,
+                            List<String> ownExperimentIds, String javaVersion, String osName, String osArch) {
     }
 }

@@ -8,7 +8,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-/** Header-free numeric CSV, not the legacy alternatives/criteria table format. */
+/**
+ * Header-free numeric CSV, not the legacy alternatives/criteria table format.
+ */
 public final class CsvMatrixReader {
     public PairwiseComparisonMatrix read(Path path) throws IOException {
         List<String> lines = Files.readAllLines(path, StandardCharsets.UTF_8);

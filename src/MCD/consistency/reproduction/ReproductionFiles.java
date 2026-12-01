@@ -17,7 +17,9 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.List;
 
-/** Files and fixed-schema reproduction DTOs; does not implement any correction method. */
+/**
+ * Files and fixed-schema reproduction DTOs; does not implement any correction method.
+ */
 public final class ReproductionFiles {
     private static final Gson GSON = new GsonBuilder().setStrictness(Strictness.STRICT)
             .setPrettyPrinting().serializeNulls().disableHtmlEscaping().create();

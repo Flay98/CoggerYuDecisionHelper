@@ -4,7 +4,9 @@ import java.io.PrintStream;
 import java.nio.file.Path;
 import java.util.Locale;
 
-/** Short demonstration report; full precision and histories are in result.json/CSV. */
+/**
+ * Short demonstration report; full precision and histories are in result.json/CSV.
+ */
 public final class ConsoleReport {
     public void print(AnalysisResult analysis, Path outputDirectory, PrintStream out) {
         out.println("PAIRWISE COMPARISON MATRIX ANALYSIS");

@@ -12,9 +12,12 @@ import java.util.List;
 
 import static MCD.consistency.experiments.ExperimentFiles.require;
 
-/** Revalidate archived results using the Java core without executing any optimization. */
+/**
+ * Revalidate archived results using the Java core without executing any optimization.
+ */
 public final class BenchmarkVerifier {
-    private BenchmarkVerifier() { }
+    private BenchmarkVerifier() {
+    }
 
     public static void main(String[] args) throws IOException {
         if (args.length > 2) throw new IllegalArgumentException("Usage: BenchmarkVerifier [profile] [comparison-root]");
@@ -36,7 +39,8 @@ public final class BenchmarkVerifier {
         require(warmups.size() == plan.warmupRounds() * 3 && warmups.size() == manifest.get("warmupRuns").getAsInt(), "Missing saved warmups");
         var schedule = ExperimentPlan.schedule(plan);
         for (int i = 0; i < measured.size(); i++) {
-            var expected = schedule.get(i); var row = measured.get(i);
+            var expected = schedule.get(i);
+            var row = measured.get(i);
             require(row.runId().equals(expected.runId()) && row.configuration() == expected.configuration()
                     && java.util.Objects.equals(row.seed(), expected.seed()) && row.caseId().equals(expected.input().id())
                     && row.phase().equals("MEASURED"), "Saved schedule mismatch");
@@ -62,14 +66,15 @@ public final class BenchmarkVerifier {
             require(row.deltaCi() == row.initialCi() - row.finalCi() && row.deltaK() == row.initialK() - row.finalK()
                     && java.util.Objects.equals(row.relativeCi(), ResearchMetrics.relativeChange(row.initialCi(), row.finalCi()))
                     && java.util.Objects.equals(row.relativeK(), ResearchMetrics.relativeChange(row.initialK(), row.finalK())), "Saved improvements mismatch");
-            require(row.minimumComparison() == 1.0/9 && row.maximumComparison() == 9 && row.targetCi() == .1 && row.targetK() == .3,
+            require(row.minimumComparison() == 1.0 / 9 && row.maximumComparison() == 9 && row.targetCi() == .1 && row.targetK() == .3,
                     "Saved common comparison settings mismatch");
             if (cosine) require(row.maxIterations() == plan.maxIterations(), "Saved cosine limit mismatch");
             else require(row.population() == plan.population() && row.maxGenerations() == plan.maxGenerations()
                     && row.maxMutationAttempts() == 64 && row.mutationMode().equals(row.configuration().mutationMode().name()), "Saved GA settings mismatch");
-            for (int i = 0; i < corrected.size(); i++) for (int j = 0; j < corrected.size(); j++) {
-                require(MatrixGenerator.inRange(corrected.get(i, j)), "Saved result outside common scale");
-            }
+            for (int i = 0; i < corrected.size(); i++)
+                for (int j = 0; j < corrected.size(); j++) {
+                    require(MatrixGenerator.inRange(corrected.get(i, j)), "Saved result outside common scale");
+                }
         }
         compare(summary, "per_matrix", BenchmarkStatistics.perMatrix(measured));
         compare(summary, "aggregated", BenchmarkStatistics.bySizeAndType(measured));
@@ -80,7 +85,8 @@ public final class BenchmarkVerifier {
 
     private static List<RunRecord> readRows(Path file) throws IOException {
         List<RunRecord> rows = new ArrayList<>();
-        for (JsonElement row : ExperimentFiles.read(file).getAsJsonArray("runs")) rows.add(ExperimentFiles.JSON.fromJson(row, RunRecord.class));
+        for (JsonElement row : ExperimentFiles.read(file).getAsJsonArray("runs"))
+            rows.add(ExperimentFiles.JSON.fromJson(row, RunRecord.class));
         return rows;
     }
 

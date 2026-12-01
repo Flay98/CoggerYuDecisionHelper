@@ -10,7 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Explicit tabular schemas for article data, our runs and discrepancies. */
+/**
+ * Explicit tabular schemas for article data, our runs and discrepancies.
+ */
 public final class ReproductionSummary {
     private ReproductionSummary() {
     }
@@ -125,7 +127,8 @@ public final class ReproductionSummary {
 
     public record GeneticRunRow(String experimentId, String origin, String inputFile, String inputSha256,
                                 GeneticMutationMode mutationMode, long seed, int populationSize, int maxGenerations,
-                                double targetK, double minimumComparison, double maximumComparison, int maxMutationAttempts,
+                                double targetK, double minimumComparison, double maximumComparison,
+                                int maxMutationAttempts,
                                 int generations, double initialK, double finalK, double initialCi, double finalCi,
                                 String status, int changedComparisons, long evaluatedIndividuals, double elapsedMillis,
                                 double reportedK, int reportedGenerations, int referenceChangedComparisons,
@@ -134,7 +137,8 @@ public final class ReproductionSummary {
 
     public record CosineRunRow(String experimentId, String origin, String inputFile, String inputSha256,
                                double initialCi, double finalCi, double initialK, double finalK,
-                               int iterations, int changedComparisons, String status, double elapsedMillis, String resultFile) {
+                               int iterations, int changedComparisons, String status, double elapsedMillis,
+                               String resultFile) {
     }
 
     public record ModeSummary(GeneticMutationMode mutationMode, int runs, long successes, double successRate,
@@ -145,10 +149,13 @@ public final class ReproductionSummary {
 
     private record GeneticRows(int schemaVersion, List<GeneticRunRow> runs) {
     }
+
     private record OwnRows(int schemaVersion, List<CosineRunRow> runs) {
     }
+
     private record Summaries(int schemaVersion, List<ModeSummary> summaries) {
     }
+
     private record ReferenceChecks(int schemaVersion, List<PublishedReferences.MatrixCheck> checks) {
     }
 }

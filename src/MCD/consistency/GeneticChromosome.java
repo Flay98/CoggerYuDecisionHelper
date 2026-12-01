@@ -1,6 +1,8 @@
 package MCD.consistency;
 
-/** Immutable row-major upper triangle; implementation detail, not a new matrix model. */
+/**
+ * Immutable row-major upper triangle; implementation detail, not a new matrix model.
+ */
 final class GeneticChromosome {
     private final int size;
     private final double[] genes;
@@ -72,7 +74,9 @@ final class GeneticChromosome {
         return genes[index];
     }
 
-    /** Actual lower entry, including roundoff accepted in the original phenotype. */
+    /**
+     * Actual lower entry, including roundoff accepted in the original phenotype.
+     */
     double lowerGene(int index) {
         int offset = 0;
         for (int i = 0; i < size; i++) {

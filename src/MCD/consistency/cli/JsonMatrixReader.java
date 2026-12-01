@@ -17,7 +17,9 @@ import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Gson parses JSON syntax; explicit checks prevent coercion of strings and booleans to numbers. */
+/**
+ * Gson parses JSON syntax; explicit checks prevent coercion of strings and booleans to numbers.
+ */
 public final class JsonMatrixReader {
     public MatrixInput read(Path path) throws IOException {
         String name = path.getFileName().toString();

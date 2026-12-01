@@ -26,19 +26,22 @@ import java.util.concurrent.TimeoutException;
 import static MCD.consistency.experiments.ExperimentFiles.require;
 import static MCD.consistency.experiments.ExperimentPlan.Configuration;
 
-/** Executes bounded plans using existing algorithms/exports; no optimizer is reimplemented here. */
+/**
+ * Executes bounded plans using existing algorithms/exports; no optimizer is reimplemented here.
+ */
 public final class BenchmarkRunner {
     private static final long MAX_OUTPUT_BYTES = 512L * 1024 * 1024;
 
     public static void main(String[] args) throws IOException {
-        if (args.length < 1 || args.length > 2) throw new IllegalArgumentException("Usage: BenchmarkRunner SMOKE|PILOT|REPORT|FULL [comparison-root]");
+        if (args.length < 1 || args.length > 2)
+            throw new IllegalArgumentException("Usage: BenchmarkRunner SMOKE|PILOT|REPORT|FULL [comparison-root]");
         var result = run(Path.of(args.length == 2 ? args[1] : "experiments/comparison"), args[0]);
         System.out.printf(java.util.Locale.ROOT, "%s COMPLETE: inputs=%d measured=%d warmups=%d wall=%.3f s%n",
                 result.profile().name(), result.profile().inputCount(), result.runs().size(), result.warmups().size(), result.wallSeconds());
     }
 
     public record Completion(BenchmarkProfile profile, String planSha256, List<RunRecord> runs,
-                              List<RunRecord> warmups, double wallSeconds) {
+                             List<RunRecord> warmups, double wallSeconds) {
     }
 
     public static BenchmarkProfile loadProfile(Path root, String name) throws IOException {
@@ -79,7 +82,8 @@ public final class BenchmarkRunner {
             manifest(summary, profile, planHash, environment, "RUNNING", rows.size(), warmups.size(), seconds(start), null);
             Map<String, InputRepository.Prepared> inputs = new LinkedHashMap<>();
             var repository = new InputRepository();
-            for (var input : ExperimentPlan.inputs(profile)) inputs.put(input.id(), repository.prepare(root, profile, input));
+            for (var input : ExperimentPlan.inputs(profile))
+                inputs.put(input.id(), repository.prepare(root, profile, input));
             ExperimentFiles.csv(summary.resolve("inputs.csv"), inputs.values().stream().map(i -> new InputRow(i.info().profile(), i.info().caseId(),
                     i.info().type().name(), i.info().size(), i.info().sample(), i.info().generationSeed(), i.info().sha256(),
                     i.info().inputFile(), i.info().initialCi(), i.info().initialK(), i.info().initialCategory().name())).toList());
@@ -129,8 +133,8 @@ public final class BenchmarkRunner {
     }
 
     private static RunRecord execute(Path root, Path output, BenchmarkProfile p, String hash, BenchmarkEnvironment environment,
-                                      InputRepository.Prepared input, Configuration configuration, Long seed, String id, String phase,
-                                      ExecutorService worker) throws IOException {
+                                     InputRepository.Prepared input, Configuration configuration, Long seed, String id, String phase,
+                                     ExecutorService worker) throws IOException {
         require(input.info().sha256().equals(ExperimentFiles.hash(input.input().path())), "Input changed between methods");
         var cosine = new CosineCorrectionOptions(0.1, p.maxIterations(), 1e-12, 0, 1.0 / 9, 9);
         var genetic = new GeneticCorrectionOptions(p.population(), p.maxGenerations(), 0.3, 1.0 / 9, 9,
@@ -154,9 +158,10 @@ public final class BenchmarkRunner {
         new ResultWriter().write(analysis, destination);
         SavedResultVerifier.verify(destination.resolve("result.json"), input.input().matrix());
         var finalMatrix = configuration == Configuration.COSINE ? analysis.cosine().result().corrected() : analysis.genetic().result().best();
-        for (int i = 0; i < finalMatrix.size(); i++) for (int j = 0; j < finalMatrix.size(); j++) {
-            require(MatrixGenerator.inRange(finalMatrix.get(i, j)), "Corrected comparison outside the common scale: " + id);
-        }
+        for (int i = 0; i < finalMatrix.size(); i++)
+            for (int j = 0; j < finalMatrix.size(); j++) {
+                require(MatrixGenerator.inRange(finalMatrix.get(i, j)), "Corrected comparison outside the common scale: " + id);
+            }
         double ci = configuration == Configuration.COSINE ? analysis.cosine().result().finalCi() : analysis.genetic().result().finalCi();
         double k = configuration == Configuration.COSINE ? analysis.cosine().result().finalK() : analysis.genetic().result().finalK();
         double elapsed = configuration == Configuration.COSINE ? analysis.cosine().elapsedMillis() : analysis.genetic().elapsedMillis();
@@ -228,25 +233,50 @@ public final class BenchmarkRunner {
     private static void rejectLinks(Path root) throws IOException {
         if (Files.exists(root, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
             try (var paths = Files.walk(root)) {
-                for (Path path : paths.toList()) require(!Files.isSymbolicLink(path), "Benchmark trees must not contain symbolic links: " + path);
+                for (Path path : paths.toList())
+                    require(!Files.isSymbolicLink(path), "Benchmark trees must not contain symbolic links: " + path);
             }
         }
     }
 
-    private static double seconds(long start) { return (System.nanoTime() - start) / 1e9; }
+    private static double seconds(long start) {
+        return (System.nanoTime() - start) / 1e9;
+    }
 
-    private record ScheduleRow(int order, String runId, String caseId, String configuration, Long seed) { }
+    private record ScheduleRow(int order, String runId, String caseId, String configuration, Long seed) {
+    }
+
     private record InputRow(String profile, String caseId, String type, int size, int sample, long generationSeed,
-                            String sha256, String inputFile, double initialCi, double initialK, String initialCategory) { }
-    private record InputData(int schemaVersion, List<InputRepository.InputInfo> inputs) { }
-    private record Rows(int schemaVersion, List<RunRecord> runs) { }
-    private record Aggregates(int schemaVersion, List<BenchmarkStatistics.Aggregate> rows) { }
-    private record RunExport(int schemaVersion, RunRecord run, BenchmarkEnvironment environment, BenchmarkProfile profile) { }
-    private record Failure(String runId, String exceptionType, String reason) { }
-    private record Manifest(int schemaVersion, String status, String profile, String planSha256, int expectedInputs, int expectedRuns,
+                            String sha256, String inputFile, double initialCi, double initialK,
+                            String initialCategory) {
+    }
+
+    private record InputData(int schemaVersion, List<InputRepository.InputInfo> inputs) {
+    }
+
+    private record Rows(int schemaVersion, List<RunRecord> runs) {
+    }
+
+    private record Aggregates(int schemaVersion, List<BenchmarkStatistics.Aggregate> rows) {
+    }
+
+    private record RunExport(int schemaVersion, RunRecord run, BenchmarkEnvironment environment,
+                             BenchmarkProfile profile) {
+    }
+
+    private record Failure(String runId, String exceptionType, String reason) {
+    }
+
+    private record Manifest(int schemaVersion, String status, String profile, String planSha256, int expectedInputs,
+                            int expectedRuns,
                             int completedRuns, int warmupRuns, double wallSeconds, long maxOutputBytes,
-                            BenchmarkEnvironment environment, Failure failure) { }
-    private record ResourceEstimate(int schemaVersion, double pilotWallSeconds, int pilotRuns, int reportInputs, int reportRuns,
+                            BenchmarkEnvironment environment, Failure failure) {
+    }
+
+    private record ResourceEstimate(int schemaVersion, double pilotWallSeconds, int pilotRuns, int reportInputs,
+                                    int reportRuns,
                                     Map<String, Double> maximumObservedMillis, double conservativeProjectedSeconds,
-                                    long projectedOutputBytes, int reportBudgetSeconds, String initialReportFileSha256, String finalReportFileSha256) { }
+                                    long projectedOutputBytes, int reportBudgetSeconds, String initialReportFileSha256,
+                                    String finalReportFileSha256) {
+    }
 }

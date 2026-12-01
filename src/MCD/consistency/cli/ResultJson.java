@@ -10,7 +10,9 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.Strictness;
 
-/** Explicit schemaVersion=1 mapping; never reflectively serializes a core result or matrix. */
+/**
+ * Explicit schemaVersion=1 mapping; never reflectively serializes a core result or matrix.
+ */
 public final class ResultJson {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping()
             .setStrictness(Strictness.STRICT).create();
@@ -91,7 +93,9 @@ public final class ResultJson {
         return rows;
     }
 
-    /** Field names and their order above define the external schema, independent of Java internals. */
+    /**
+     * Field names and their order above define the external schema, independent of Java internals.
+     */
     private static JsonObject object(Object... fields) {
         JsonObject result = new JsonObject();
         for (int i = 0; i < fields.length; i += 2) {

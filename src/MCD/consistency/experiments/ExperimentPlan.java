@@ -5,7 +5,9 @@ import MCD.consistency.GeneticMutationMode;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Fixed schedule: rotate configurations between inputs and rotate seed order between inputs. */
+/**
+ * Fixed schedule: rotate configurations between inputs and rotate seed order between inputs.
+ */
 public final class ExperimentPlan {
     public enum Configuration {
         COSINE, GA_UPPER_ONLY, GA_BIDIRECTIONAL;
@@ -15,7 +17,8 @@ public final class ExperimentPlan {
         }
     }
 
-    public record Scheduled(int order, String runId, InputRepository.Case input, Configuration configuration, Long seed) {
+    public record Scheduled(int order, String runId, InputRepository.Case input, Configuration configuration,
+                            Long seed) {
     }
 
     private ExperimentPlan() {

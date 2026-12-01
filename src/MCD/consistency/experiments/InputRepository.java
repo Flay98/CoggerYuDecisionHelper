@@ -14,7 +14,9 @@ import java.util.StringJoiner;
 
 import static MCD.consistency.experiments.ExperimentFiles.require;
 
-/** A dataset is generated once, then loaded unchanged after checking its specification and hash. */
+/**
+ * A dataset is generated once, then loaded unchanged after checking its specification and hash.
+ */
 public final class InputRepository {
     public record Case(String id, MatrixGenerator.Type type, int size, int sample, long seed) {
     }
@@ -36,14 +38,14 @@ public final class InputRepository {
             require(Files.isRegularFile(file) && Files.isRegularFile(metadata), "Incomplete cached input: " + file);
             InputInfo info = ExperimentFiles.JSON.fromJson(ExperimentFiles.read(metadata), InputInfo.class);
             require(info.profile().equals(profile.name()) && info.caseId().equals(specification.id())
-                    && info.type() == specification.type() && info.size() == specification.size() && info.sample() == specification.sample()
-                    && info.masterSeed() == profile.masterSeed() && info.generationSeed() == specification.seed()
-                    && info.generatorVersion().equals(MatrixGenerator.VERSION) && info.parameters().equals(profile.generator()),
+                            && info.type() == specification.type() && info.size() == specification.size() && info.sample() == specification.sample()
+                            && info.masterSeed() == profile.masterSeed() && info.generationSeed() == specification.seed()
+                            && info.generatorVersion().equals(MatrixGenerator.VERSION) && info.parameters().equals(profile.generator()),
                     "Cached input specification changed; use a fresh root instead of silently replacing data: " + file);
             require(info.sha256().equals(ExperimentFiles.hash(file)), "Cached input SHA-256 mismatch: " + file);
             MatrixInput input = new MatrixFileReader().read(file);
             require(Double.compare(info.initialCi(), ConsistencyMetrics.saatyIndex(input.matrix())) == 0
-                    && Double.compare(info.initialK(), ConsistencyMetrics.koczkodajIndex(input.matrix()).value()) == 0,
+                            && Double.compare(info.initialK(), ConsistencyMetrics.koczkodajIndex(input.matrix()).value()) == 0,
                     "Cached initial metrics mismatch: " + file);
             return new Prepared(info, input);
         }

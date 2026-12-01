@@ -18,7 +18,9 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.List;
 
-/** Small file utilities for the explicit benchmark schemas, not a mathematical implementation. */
+/**
+ * Small file utilities for the explicit benchmark schemas, not a mathematical implementation.
+ */
 final class ExperimentFiles {
     static final Gson JSON = new GsonBuilder().setPrettyPrinting().serializeNulls().disableHtmlEscaping()
             .setStrictness(Strictness.STRICT).create();
@@ -52,7 +54,9 @@ final class ExperimentFiles {
         }
     }
 
-    /** The benchmark's own records define a stable flat CSV schema with nullable numeric fields. */
+    /**
+     * The benchmark's own records define a stable flat CSV schema with nullable numeric fields.
+     */
     static void csv(Path path, List<?> records) throws IOException {
         require(!records.isEmpty(), "Cannot infer CSV schema from empty rows");
         var first = JSON.toJsonTree(records.get(0)).getAsJsonObject();

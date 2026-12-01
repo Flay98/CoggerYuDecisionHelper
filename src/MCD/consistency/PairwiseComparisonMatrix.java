@@ -63,17 +63,23 @@ public final class PairwiseComparisonMatrix {
         return values.length;
     }
 
-    /** Structural tolerance used at construction; retained when a correction makes a new matrix. */
+    /**
+     * Structural tolerance used at construction; retained when a correction makes a new matrix.
+     */
     public double validationTolerance() {
         return validationTolerance;
     }
 
-    /** Row and column indices are zero-based. */
+    /**
+     * Row and column indices are zero-based.
+     */
     public double get(int row, int column) {
         return values[row][column];
     }
 
-    /** Returns a deep copy; neither construction nor access exposes internal arrays. */
+    /**
+     * Returns a deep copy; neither construction nor access exposes internal arrays.
+     */
     public double[][] toArray() {
         double[][] copy = new double[size()][];
         for (int i = 0; i < size(); i++) {

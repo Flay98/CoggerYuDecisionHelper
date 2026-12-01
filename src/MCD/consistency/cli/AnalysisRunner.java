@@ -4,7 +4,9 @@ import MCD.consistency.ConsistencyMetrics;
 import MCD.consistency.CosineConsistencyCorrector;
 import MCD.consistency.GeneticConsistencyCorrector;
 
-/** Coordinates existing algorithms; deliberately has no file access or CLI printing. */
+/**
+ * Coordinates existing algorithms; deliberately has no file access or CLI printing.
+ */
 public final class AnalysisRunner {
     public AnalysisResult analyze(MatrixInput input, CliArguments arguments) {
         var original = input.matrix();

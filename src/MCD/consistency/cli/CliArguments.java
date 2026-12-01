@@ -9,7 +9,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Locale;
 
-/** Parses CLI syntax; mathematical parameter validation belongs to the existing option classes. */
+/**
+ * Parses CLI syntax; mathematical parameter validation belongs to the existing option classes.
+ */
 public record CliArguments(Path input, Path outputDirectory, Method method,
                            CosineCorrectionOptions cosineOptions, GeneticCorrectionOptions geneticOptions,
                            boolean help) {
@@ -17,9 +19,11 @@ public record CliArguments(Path input, Path outputDirectory, Method method,
             "--min-comparison", "--max-comparison", "--cosine-target-ci", "--genetic-target-k",
             "--max-iterations", "--max-generations", "--population", "--mutation-mode");
 
-    public enum Method { COSINE, GENETIC, BOTH }
+    public enum Method {COSINE, GENETIC, BOTH}
 
-    /** Names delegated by integration CLIs; this remains the single mathematical option parser. */
+    /**
+     * Names delegated by integration CLIs; this remains the single mathematical option parser.
+     */
     public static Set<String> correctionOptionNames() {
         return VALUE_OPTIONS.stream().filter(key -> !Set.of("--input", "--method", "--output-dir", "--mutation-mode").contains(key))
                 .collect(java.util.stream.Collectors.toUnmodifiableSet());

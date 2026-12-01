@@ -3,7 +3,9 @@ package MCD.consistency.experiments;
 import java.util.HashSet;
 import java.util.List;
 
-/** Fixed, versioned plans live in experiments/comparison/config, never in scientific references. */
+/**
+ * Fixed, versioned plans live in experiments/comparison/config, never in scientific references.
+ */
 public record BenchmarkProfile(String name, List<Integer> sizes, int samplesPerType, List<Long> gaSeeds,
                                long masterSeed, int population, int maxGenerations, int maxIterations,
                                int warmupRounds, int traceSize, int maxWallSeconds, int runTimeoutSeconds,

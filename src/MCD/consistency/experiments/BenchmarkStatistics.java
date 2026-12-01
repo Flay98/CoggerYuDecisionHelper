@@ -6,15 +6,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.ToDoubleFunction;
 
-/** Seeds are averaged inside each matrix before aggregating independent matrix units. */
+/**
+ * Seeds are averaged inside each matrix before aggregating independent matrix units.
+ */
 public final class BenchmarkStatistics {
     private BenchmarkStatistics() {
     }
 
-    public record Aggregate(String scope, String profile, int size, String type, String configuration, String initialCategory,
-                            String caseId, int nMatrices, int nRuns, long successfulRuns, long allSeedsSuccessfulMatrices,
+    public record Aggregate(String scope, String profile, int size, String type, String configuration,
+                            String initialCategory,
+                            String caseId, int nMatrices, int nRuns, long successfulRuns,
+                            long allSeedsSuccessfulMatrices,
                             long anySeedSuccessfulMatrices, double ownSuccessRate, double ciAcceptableRate,
-                            double kAcceptableRate, double bothAcceptableRate, double alreadyAcceptableRate, double noChangesRate,
+                            double kAcceptableRate, double bothAcceptableRate, double alreadyAcceptableRate,
+                            double noChangesRate,
                             double meanFinalCi, double medianFinalCi, double meanFinalK, double medianFinalK,
                             double meanDeltaCi, double medianDeltaCi, double meanDeltaK, double medianDeltaK,
                             double meanChangedComparisons, double meanLogDeviation, double meanElapsedMillis,
@@ -54,9 +59,9 @@ public final class BenchmarkStatistics {
             RunRecord original = inputs.putIfAbsent(row.caseId(), row);
             if (original != null) {
                 ExperimentFiles.require(original.inputSha256().equals(row.inputSha256())
-                        && original.type() == row.type() && original.size() == row.size()
-                        && original.initialCategory() == row.initialCategory()
-                        && original.initialCi() == row.initialCi() && original.initialK() == row.initialK(),
+                                && original.type() == row.type() && original.size() == row.size()
+                                && original.initialCategory() == row.initialCategory()
+                                && original.initialCi() == row.initialCi() && original.initialK() == row.initialK(),
                         "Methods/seeds must share identical input data");
             }
             groups.computeIfAbsent(key.apply(row), ignored -> new ArrayList<>()).add(row);

@@ -10,7 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.StringJoiner;
 
-/** Saves only the selected methods; round-trip CSV precision uses Double.toString. */
+/**
+ * Saves only the selected methods; round-trip CSV precision uses Double.toString.
+ */
 public final class ResultWriter {
     public void write(AnalysisResult analysis, Path directory) throws IOException {
         List<String> files = new ArrayList<>(List.of("original_matrix.csv", "result.json"));

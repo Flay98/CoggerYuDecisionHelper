@@ -33,7 +33,9 @@ public record CosineCorrectionOptions(
         }
     }
 
-    /** No imposed expert scale; strongest available supports without an absolute cosine cutoff. */
+    /**
+     * No imposed expert scale; strongest available supports without an absolute cosine cutoff.
+     */
     public static CosineCorrectionOptions defaults() {
         return new CosineCorrectionOptions(0.1, 100, 1e-12, 0, Double.MIN_VALUE, Double.MAX_VALUE);
     }

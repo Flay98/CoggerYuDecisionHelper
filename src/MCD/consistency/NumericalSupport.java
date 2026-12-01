@@ -1,6 +1,8 @@
 package MCD.consistency;
 
-/** Arithmetic shared by consistency checks and the Koczkodaj index. */
+/**
+ * Arithmetic shared by consistency checks and the Koczkodaj index.
+ */
 final class NumericalSupport {
     private static final double LOG_TWO = Math.log(2);
 

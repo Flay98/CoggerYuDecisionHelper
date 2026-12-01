@@ -2,7 +2,9 @@ package MCD.consistency;
 
 import java.util.List;
 
-/** Immutable correction outcome; all indices in the history are zero-based. */
+/**
+ * Immutable correction outcome; all indices in the history are zero-based.
+ */
 public record CosineCorrectionResult(
         PairwiseComparisonMatrix original,
         PairwiseComparisonMatrix corrected,
@@ -19,12 +21,16 @@ public record CosineCorrectionResult(
         history = List.copyOf(history);
     }
 
-    /** One iteration is one accepted reciprocal-pair edit, not a rejected trial. */
+    /**
+     * One iteration is one accepted reciprocal-pair edit, not a rejected trial.
+     */
     public int iterations() {
         return history.size();
     }
 
-    /** Number of upper-triangle values that differ from the original at termination. */
+    /**
+     * Number of upper-triangle values that differ from the original at termination.
+     */
     public int changedComparisons() {
         int count = 0;
         for (int i = 0; i < original.size(); i++) {

@@ -4,7 +4,9 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.NoSuchFileException;
 
-/** Separate entry point: MCD.Main and the legacy console application remain unchanged. */
+/**
+ * Separate entry point: MCD.Main and the legacy console application remain unchanged.
+ */
 public final class ConsistencyCli {
     private ConsistencyCli() {
     }
@@ -16,7 +18,9 @@ public final class ConsistencyCli {
         }
     }
 
-    /** Testable entry point without global stream replacement or System.exit. */
+    /**
+     * Testable entry point without global stream replacement or System.exit.
+     */
     public static int run(String[] args, PrintStream out, PrintStream err) {
         try {
             CliArguments arguments = CliArguments.parse(args);

@@ -5,7 +5,9 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 
-/** Testable package-private operators for the quantitative Algorithm 1 only. */
+/**
+ * Testable package-private operators for the quantitative Algorithm 1 only.
+ */
 final class GeneticOperators {
     private GeneticOperators() {
     }
@@ -36,7 +38,9 @@ final class GeneticOperators {
         return GeneticChromosome.fromGenes(first.size(), genes);
     }
 
-    /** One accepted mutation changes exactly one independently selected upper entry. */
+    /**
+     * One accepted mutation changes exactly one independently selected upper entry.
+     */
     static Mutation mutate(GeneticChromosome parent, GeneticCorrectionOptions options, Random random) {
         if (!canMutate(parent, options)) {
             return new Mutation(parent, false, 0);
@@ -64,7 +68,9 @@ final class GeneticOperators {
         return new Mutation(parent, false, options.maxMutationAttempts());
     }
 
-    /** Distinguishes an actually locked floating-point domain from unlucky rejection sampling. */
+    /**
+     * Distinguishes an actually locked floating-point domain from unlucky rejection sampling.
+     */
     static boolean canMutate(GeneticChromosome chromosome, GeneticCorrectionOptions options) {
         for (int gene = 0; gene < chromosome.length(); gene++) {
             double value = chromosome.gene(gene);
@@ -89,7 +95,7 @@ final class GeneticOperators {
         double low = Math.max(lower - 0.5, Math.max(options.minimumComparison(), 1 / options.maximumComparison()));
         double high = Math.min(lower + (Math.nextDown(1.0) - 0.5),
                 Math.min(options.maximumComparison(), 1 / options.minimumComparison()));
-        for (double candidate : new double[] {low, Math.nextUp(low), high, Math.nextDown(high)}) {
+        for (double candidate : new double[]{low, Math.nextUp(low), high, Math.nextDown(high)}) {
             if (candidate >= low && candidate <= high && candidate != lower && candidate > 0
                     && options.contains(candidate) && 1 / candidate != upper && options.acceptsGene(1 / candidate)) {
                 return true;
